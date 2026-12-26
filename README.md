@@ -5,15 +5,16 @@ in a single repository by Nitin Sethi / Unwrapping AI. The purpose is
 learning: each project is small enough to read end to end, uses original
 code, and is measured before the next architecture is added.
 
-No paid APIs or API keys are required for Project 1. Later projects will
-state their requirements explicitly before anything is added.
+No paid APIs or API keys are required for Projects 1–2; the whole series
+is Python end to end. Later projects will state their requirements
+explicitly before anything is added.
 
 ## Roadmap
 
 | # | Project | What it teaches | Status |
 |---|---|---|---|
 | 1 | [Naive RAG](project-01-naive-rag/) | Chunking, TF-IDF retrieval from scratch, grounded cited answers, refusal, recall@k evaluation | Built |
-| 2 | Multi-Query RAG | Generating several query rewrites and merging retrieved evidence | Planned |
+| 2 | [Multi-Query RAG](project-02-multi-query-rag/) | Deterministic query expansion, per-variant retrieval, Reciprocal Rank Fusion | Built |
 | 3 | Hybrid Search RAG | Combining keyword (BM25-style) and vector retrieval | Planned |
 | 4 | Self-RAG | The system critiques its own retrieval and answer before responding | Planned |
 | 5 | Corrective RAG | Detecting weak retrieval and correcting it before answering | Planned |
@@ -50,6 +51,18 @@ python3 -m unittest discover -s code -v
 Python 3 standard library only. The demo prints example questions,
 cited answers, one refusal, and the evaluation metrics, and writes
 `outputs/metrics.json` and `outputs/examples.json` inside the project.
+
+## Run Project 2
+
+```bash
+cd project-02-multi-query-rag
+python3 code/multi_query_rag.py
+python3 -m unittest discover -s code -v
+```
+
+Project 2 introduces a documented harder paraphrase question set and
+re-measures the Naive baseline on it: recall@3 0.9375 → 0.9688 and
+in-scope answered rate 0.8125 → 1.0000, refusal rate unchanged at 1.0000.
 
 ## Rules for this series
 
