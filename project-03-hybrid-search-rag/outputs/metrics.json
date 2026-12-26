@@ -1,0 +1,2722 @@
+{
+  "corpus_documents": 15,
+  "chunks": 25,
+  "top_k": 3,
+  "fusion": {
+    "method": "weighted Reciprocal Rank Fusion",
+    "rrf_k": 60,
+    "bm25_weight": 1.0,
+    "tfidf_weight": 1.0,
+    "per_retriever_k": 10,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75
+  },
+  "question_sets": {
+    "harder_paraphrase_set": {
+      "in_scope_questions": 16,
+      "out_of_scope_questions": 4
+    },
+    "exact_term_set": {
+      "in_scope_questions": 12,
+      "out_of_scope_questions": 2
+    },
+    "combined_set": {
+      "in_scope_questions": 28,
+      "out_of_scope_questions": 6
+    }
+  },
+  "harder_paraphrase_set": {
+    "naive": {
+      "recall_at_3": 0.9375,
+      "hit_rate": 1.0,
+      "in_scope_answered_rate": 0.8125,
+      "out_of_scope_refusal_rate": 1.0,
+      "rows": [
+        {
+          "question": "My model is too simple and does badly everywhere. What is that called?",
+          "relevant_docs": [
+            "bias-variance"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The model is too flexible and keeps memorising training examples. How do I stop it?",
+          "relevant_docs": [
+            "bias-variance",
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "data-leakage"
+          ],
+          "recall_at_3": 0.5,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Our validation looks perfect because the pipeline is cheating by seeing future answers. What went wrong?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "data-leakage",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "For rare disease screening, should we fear false alarms or missed cases more?",
+          "relevant_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "retrieved_docs": [
+            "overfitting",
+            "precision-recall"
+          ],
+          "recall_at_3": 0.5,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Can I trust the probability when the model says eighty percent?",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "calibration",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Months after launch the data changed and results got worse over time. What do we watch?",
+          "relevant_docs": [
+            "model-drift"
+          ],
+          "retrieved_docs": [
+            "data-leakage",
+            "model-drift",
+            "overfitting"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "Why does splitting documents into pieces of text matter before search?",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "data-leakage",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How can search by meaning find passages with similar meaning but different words?",
+          "relevant_docs": [
+            "embeddings"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "embeddings",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do we penalise complexity and shrink coefficients toward zero?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Big numbers dominate the distance calculation. What fix is needed?",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Which metric shows ranking quality across every threshold?",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The chatbot gives a fluent but wrong made up answer. Which step failed?",
+          "relevant_docs": [
+            "rag-basics"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do I test the search part separately and measure retrieval quality?",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "embeddings",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How should held out folds imitate production conditions?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "model-drift"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The headline score looks great but the system never finds the rare cases. Why?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Scores rank cases well but the probability is lying. Which two ideas are involved?",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "Who won the football match yesterday?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "What is the weather in Riyadh tomorrow?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        }
+      ]
+    },
+    "multi_query": {
+      "recall_at_3": 0.9688,
+      "hit_rate": 1.0,
+      "in_scope_answered_rate": 1.0,
+      "out_of_scope_refusal_rate": 1.0,
+      "rows": [
+        {
+          "question": "My model is too simple and does badly everywhere. What is that called?",
+          "relevant_docs": [
+            "bias-variance"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "calibration",
+            "chunking"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The model is too flexible and keeps memorising training examples. How do I stop it?",
+          "relevant_docs": [
+            "bias-variance",
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "overfitting"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Our validation looks perfect because the pipeline is cheating by seeing future answers. What went wrong?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "data-leakage",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "For rare disease screening, should we fear false alarms or missed cases more?",
+          "relevant_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Can I trust the probability when the model says eighty percent?",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "calibration",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Months after launch the data changed and results got worse over time. What do we watch?",
+          "relevant_docs": [
+            "model-drift"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "data-leakage",
+            "model-drift"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Why does splitting documents into pieces of text matter before search?",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "chunking"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How can search by meaning find passages with similar meaning but different words?",
+          "relevant_docs": [
+            "embeddings"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "class-imbalance",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do we penalise complexity and shrink coefficients toward zero?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Big numbers dominate the distance calculation. What fix is needed?",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Which metric shows ranking quality across every threshold?",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The chatbot gives a fluent but wrong made up answer. Which step failed?",
+          "relevant_docs": [
+            "rag-basics"
+          ],
+          "retrieved_docs": [
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do I test the search part separately and measure retrieval quality?",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How should held out folds imitate production conditions?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "model-drift"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The headline score looks great but the system never finds the rare cases. Why?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Scores rank cases well but the probability is lying. Which two ideas are involved?",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "class-imbalance",
+            "data-leakage"
+          ],
+          "recall_at_3": 0.5,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "Who won the football match yesterday?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "What is the weather in Riyadh tomorrow?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_3": 0.9688,
+      "hit_rate": 1.0,
+      "in_scope_answered_rate": 0.8125,
+      "out_of_scope_refusal_rate": 1.0,
+      "rows": [
+        {
+          "question": "My model is too simple and does badly everywhere. What is that called?",
+          "relevant_docs": [
+            "bias-variance"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The model is too flexible and keeps memorising training examples. How do I stop it?",
+          "relevant_docs": [
+            "bias-variance",
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "data-leakage"
+          ],
+          "recall_at_3": 0.5,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Our validation looks perfect because the pipeline is cheating by seeing future answers. What went wrong?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "data-leakage",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "For rare disease screening, should we fear false alarms or missed cases more?",
+          "relevant_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Can I trust the probability when the model says eighty percent?",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "calibration",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Months after launch the data changed and results got worse over time. What do we watch?",
+          "relevant_docs": [
+            "model-drift"
+          ],
+          "retrieved_docs": [
+            "data-leakage",
+            "model-drift",
+            "overfitting"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "Why does splitting documents into pieces of text matter before search?",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "data-leakage",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How can search by meaning find passages with similar meaning but different words?",
+          "relevant_docs": [
+            "embeddings"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "embeddings",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do we penalise complexity and shrink coefficients toward zero?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Big numbers dominate the distance calculation. What fix is needed?",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "feature-scaling",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Which metric shows ranking quality across every threshold?",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The chatbot gives a fluent but wrong made up answer. Which step failed?",
+          "relevant_docs": [
+            "rag-basics"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do I test the search part separately and measure retrieval quality?",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "embeddings",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How should held out folds imitate production conditions?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "model-drift"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The headline score looks great but the system never finds the rare cases. Why?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Scores rank cases well but the probability is lying. Which two ideas are involved?",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        },
+        {
+          "question": "Who won the football match yesterday?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        },
+        {
+          "question": "What is the weather in Riyadh tomorrow?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        }
+      ]
+    }
+  },
+  "exact_term_set": {
+    "naive": {
+      "recall_at_3": 1.0,
+      "hit_rate": 1.0,
+      "in_scope_answered_rate": 1.0,
+      "out_of_scope_refusal_rate": 1.0,
+      "rows": [
+        {
+          "question": "L1 coefficients exactly zero: which penalty does that?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "embeddings",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "L2 correlated features stabilises coefficients smoothly: true?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "PR AUC confusion matrix rare positive class: what should I inspect?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Reliability plots calibration error held-out scores probabilities",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "data-leakage"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Target encoders imputers scalers inside each training fold: why?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "data-leakage",
+            "embeddings",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Stratified grouped time-based folds: which split when?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "feature-scaling",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Early stopping feature selection representative data controls",
+          "relevant_docs": [
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "feature-scaling",
+            "overfitting",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "ROC AUC random positive higher score random negative probability",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Recall at k hit rate top k passages retrieved evidence",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Large-unit feature dominate distance gradient updates scaler",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "AUC ranking thresholds calibrated probabilities rare positives",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Chunk identifiers cited inspected passages dilute context",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        }
+      ]
+    },
+    "multi_query": {
+      "recall_at_3": 1.0,
+      "hit_rate": 1.0,
+      "in_scope_answered_rate": 1.0,
+      "out_of_scope_refusal_rate": 1.0,
+      "rows": [
+        {
+          "question": "L1 coefficients exactly zero: which penalty does that?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "embeddings",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "L2 correlated features stabilises coefficients smoothly: true?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "PR AUC confusion matrix rare positive class: what should I inspect?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Reliability plots calibration error held-out scores probabilities",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "data-leakage"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Target encoders imputers scalers inside each training fold: why?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "data-leakage",
+            "embeddings",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Stratified grouped time-based folds: which split when?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "feature-scaling",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Early stopping feature selection representative data controls",
+          "relevant_docs": [
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "feature-scaling",
+            "overfitting",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "ROC AUC random positive higher score random negative probability",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Recall at k hit rate top k passages retrieved evidence",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Large-unit feature dominate distance gradient updates scaler",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "AUC ranking thresholds calibrated probabilities rare positives",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Chunk identifiers cited inspected passages dilute context",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_3": 1.0,
+      "hit_rate": 1.0,
+      "in_scope_answered_rate": 1.0,
+      "out_of_scope_refusal_rate": 1.0,
+      "rows": [
+        {
+          "question": "L1 coefficients exactly zero: which penalty does that?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "embeddings",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "L2 correlated features stabilises coefficients smoothly: true?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "PR AUC confusion matrix rare positive class: what should I inspect?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Reliability plots calibration error held-out scores probabilities",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "data-leakage"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Target encoders imputers scalers inside each training fold: why?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "data-leakage",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Stratified grouped time-based folds: which split when?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "embeddings",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Early stopping feature selection representative data controls",
+          "relevant_docs": [
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "feature-scaling",
+            "overfitting",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "ROC AUC random positive higher score random negative probability",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Recall at k hit rate top k passages retrieved evidence",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Large-unit feature dominate distance gradient updates scaler",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "AUC ranking thresholds calibrated probabilities rare positives",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Chunk identifiers cited inspected passages dilute context",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        }
+      ]
+    }
+  },
+  "combined_set": {
+    "naive": {
+      "recall_at_3": 0.9643,
+      "hit_rate": 1.0,
+      "in_scope_answered_rate": 0.8929,
+      "out_of_scope_refusal_rate": 1.0,
+      "rows": [
+        {
+          "question": "My model is too simple and does badly everywhere. What is that called?",
+          "relevant_docs": [
+            "bias-variance"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The model is too flexible and keeps memorising training examples. How do I stop it?",
+          "relevant_docs": [
+            "bias-variance",
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "data-leakage"
+          ],
+          "recall_at_3": 0.5,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Our validation looks perfect because the pipeline is cheating by seeing future answers. What went wrong?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "data-leakage",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "For rare disease screening, should we fear false alarms or missed cases more?",
+          "relevant_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "retrieved_docs": [
+            "overfitting",
+            "precision-recall"
+          ],
+          "recall_at_3": 0.5,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Can I trust the probability when the model says eighty percent?",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "calibration",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Months after launch the data changed and results got worse over time. What do we watch?",
+          "relevant_docs": [
+            "model-drift"
+          ],
+          "retrieved_docs": [
+            "data-leakage",
+            "model-drift",
+            "overfitting"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "Why does splitting documents into pieces of text matter before search?",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "data-leakage",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How can search by meaning find passages with similar meaning but different words?",
+          "relevant_docs": [
+            "embeddings"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "embeddings",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do we penalise complexity and shrink coefficients toward zero?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Big numbers dominate the distance calculation. What fix is needed?",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Which metric shows ranking quality across every threshold?",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The chatbot gives a fluent but wrong made up answer. Which step failed?",
+          "relevant_docs": [
+            "rag-basics"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do I test the search part separately and measure retrieval quality?",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "embeddings",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How should held out folds imitate production conditions?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "model-drift"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The headline score looks great but the system never finds the rare cases. Why?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Scores rank cases well but the probability is lying. Which two ideas are involved?",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "L1 coefficients exactly zero: which penalty does that?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "embeddings",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "L2 correlated features stabilises coefficients smoothly: true?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "PR AUC confusion matrix rare positive class: what should I inspect?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Reliability plots calibration error held-out scores probabilities",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "data-leakage"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Target encoders imputers scalers inside each training fold: why?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "data-leakage",
+            "embeddings",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Stratified grouped time-based folds: which split when?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "feature-scaling",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Early stopping feature selection representative data controls",
+          "relevant_docs": [
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "feature-scaling",
+            "overfitting",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "ROC AUC random positive higher score random negative probability",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Recall at k hit rate top k passages retrieved evidence",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Large-unit feature dominate distance gradient updates scaler",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "AUC ranking thresholds calibrated probabilities rare positives",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Chunk identifiers cited inspected passages dilute context",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "Who won the football match yesterday?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "What is the weather in Riyadh tomorrow?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        }
+      ]
+    },
+    "multi_query": {
+      "recall_at_3": 0.9821,
+      "hit_rate": 1.0,
+      "in_scope_answered_rate": 1.0,
+      "out_of_scope_refusal_rate": 1.0,
+      "rows": [
+        {
+          "question": "My model is too simple and does badly everywhere. What is that called?",
+          "relevant_docs": [
+            "bias-variance"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "calibration",
+            "chunking"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The model is too flexible and keeps memorising training examples. How do I stop it?",
+          "relevant_docs": [
+            "bias-variance",
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "overfitting"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Our validation looks perfect because the pipeline is cheating by seeing future answers. What went wrong?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "data-leakage",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "For rare disease screening, should we fear false alarms or missed cases more?",
+          "relevant_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Can I trust the probability when the model says eighty percent?",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "calibration",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Months after launch the data changed and results got worse over time. What do we watch?",
+          "relevant_docs": [
+            "model-drift"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "data-leakage",
+            "model-drift"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Why does splitting documents into pieces of text matter before search?",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "chunking"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How can search by meaning find passages with similar meaning but different words?",
+          "relevant_docs": [
+            "embeddings"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "class-imbalance",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do we penalise complexity and shrink coefficients toward zero?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Big numbers dominate the distance calculation. What fix is needed?",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Which metric shows ranking quality across every threshold?",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The chatbot gives a fluent but wrong made up answer. Which step failed?",
+          "relevant_docs": [
+            "rag-basics"
+          ],
+          "retrieved_docs": [
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do I test the search part separately and measure retrieval quality?",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How should held out folds imitate production conditions?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "model-drift"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The headline score looks great but the system never finds the rare cases. Why?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Scores rank cases well but the probability is lying. Which two ideas are involved?",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "class-imbalance",
+            "data-leakage"
+          ],
+          "recall_at_3": 0.5,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "L1 coefficients exactly zero: which penalty does that?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "embeddings",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "L2 correlated features stabilises coefficients smoothly: true?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "PR AUC confusion matrix rare positive class: what should I inspect?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Reliability plots calibration error held-out scores probabilities",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "data-leakage"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Target encoders imputers scalers inside each training fold: why?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "data-leakage",
+            "embeddings",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Stratified grouped time-based folds: which split when?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "feature-scaling",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Early stopping feature selection representative data controls",
+          "relevant_docs": [
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "feature-scaling",
+            "overfitting",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "ROC AUC random positive higher score random negative probability",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Recall at k hit rate top k passages retrieved evidence",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Large-unit feature dominate distance gradient updates scaler",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "AUC ranking thresholds calibrated probabilities rare positives",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Chunk identifiers cited inspected passages dilute context",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "Who won the football match yesterday?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "What is the weather in Riyadh tomorrow?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [
+            "bias-variance",
+            "bias-variance",
+            "calibration"
+          ],
+          "refused": true
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_3": 0.9821,
+      "hit_rate": 1.0,
+      "in_scope_answered_rate": 0.8929,
+      "out_of_scope_refusal_rate": 1.0,
+      "rows": [
+        {
+          "question": "My model is too simple and does badly everywhere. What is that called?",
+          "relevant_docs": [
+            "bias-variance"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The model is too flexible and keeps memorising training examples. How do I stop it?",
+          "relevant_docs": [
+            "bias-variance",
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "chunking",
+            "data-leakage"
+          ],
+          "recall_at_3": 0.5,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Our validation looks perfect because the pipeline is cheating by seeing future answers. What went wrong?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "data-leakage",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "For rare disease screening, should we fear false alarms or missed cases more?",
+          "relevant_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Can I trust the probability when the model says eighty percent?",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "calibration",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Months after launch the data changed and results got worse over time. What do we watch?",
+          "relevant_docs": [
+            "model-drift"
+          ],
+          "retrieved_docs": [
+            "data-leakage",
+            "model-drift",
+            "overfitting"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "Why does splitting documents into pieces of text matter before search?",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "data-leakage",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How can search by meaning find passages with similar meaning but different words?",
+          "relevant_docs": [
+            "embeddings"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "embeddings",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do we penalise complexity and shrink coefficients toward zero?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Big numbers dominate the distance calculation. What fix is needed?",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "feature-scaling",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Which metric shows ranking quality across every threshold?",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The chatbot gives a fluent but wrong made up answer. Which step failed?",
+          "relevant_docs": [
+            "rag-basics"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "rag-basics"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How do I test the search part separately and measure retrieval quality?",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "embeddings",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "How should held out folds imitate production conditions?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "model-drift"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "The headline score looks great but the system never finds the rare cases. Why?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Scores rank cases well but the probability is lying. Which two ideas are involved?",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "precision-recall",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": true
+        },
+        {
+          "question": "L1 coefficients exactly zero: which penalty does that?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "embeddings",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "L2 correlated features stabilises coefficients smoothly: true?",
+          "relevant_docs": [
+            "regularisation"
+          ],
+          "retrieved_docs": [
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "PR AUC confusion matrix rare positive class: what should I inspect?",
+          "relevant_docs": [
+            "class-imbalance"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Reliability plots calibration error held-out scores probabilities",
+          "relevant_docs": [
+            "calibration"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "cross-validation",
+            "data-leakage"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Target encoders imputers scalers inside each training fold: why?",
+          "relevant_docs": [
+            "data-leakage"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "data-leakage",
+            "embeddings"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Stratified grouped time-based folds: which split when?",
+          "relevant_docs": [
+            "cross-validation"
+          ],
+          "retrieved_docs": [
+            "cross-validation",
+            "embeddings",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Early stopping feature selection representative data controls",
+          "relevant_docs": [
+            "overfitting"
+          ],
+          "retrieved_docs": [
+            "feature-scaling",
+            "overfitting",
+            "regularisation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "ROC AUC random positive higher score random negative probability",
+          "relevant_docs": [
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Recall at k hit rate top k passages retrieved evidence",
+          "relevant_docs": [
+            "rag-evaluation"
+          ],
+          "retrieved_docs": [
+            "rag-basics",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Large-unit feature dominate distance gradient updates scaler",
+          "relevant_docs": [
+            "feature-scaling"
+          ],
+          "retrieved_docs": [
+            "bias-variance",
+            "feature-scaling"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "AUC ranking thresholds calibrated probabilities rare positives",
+          "relevant_docs": [
+            "calibration",
+            "roc-auc"
+          ],
+          "retrieved_docs": [
+            "calibration",
+            "class-imbalance",
+            "roc-auc"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "Chunk identifiers cited inspected passages dilute context",
+          "relevant_docs": [
+            "chunking"
+          ],
+          "retrieved_docs": [
+            "chunking",
+            "rag-evaluation"
+          ],
+          "recall_at_3": 1.0,
+          "hit": true,
+          "refused": false
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        },
+        {
+          "question": "Who won the football match yesterday?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        },
+        {
+          "question": "What is the weather in Riyadh tomorrow?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        },
+        {
+          "question": "How do I bake sourdough bread at home?",
+          "relevant_docs": [],
+          "retrieved_docs": [],
+          "refused": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,345 @@
+[
+  {
+    "question": "L1 coefficients exactly zero: which penalty does that?",
+    "retrieved": [
+      {
+        "chunk_id": "regularisation#c0",
+        "doc_id": "regularisation",
+        "title": "Regularisation",
+        "text": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail. L1 can shrink some coefficients exactly to zero, which helps feature selection. L2 shrinks coefficients smoothly and often stabilises correlated features. Tune the penalty strength with validation.",
+        "score": 0.032787,
+        "rrf_score": 0.032787,
+        "bm25_rank": 1,
+        "tfidf_rank": 1,
+        "bm25_score": 14.312,
+        "tfidf_score": 0.4449
+      },
+      {
+        "chunk_id": "embeddings#c0",
+        "doc_id": "embeddings",
+        "title": "Embeddings",
+        "text": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically. Similar meaning should produce nearby vectors, which enables semantic search.",
+        "score": 0.032258,
+        "rrf_score": 0.032258,
+        "bm25_rank": 2,
+        "tfidf_rank": 2,
+        "bm25_score": 3.4572,
+        "tfidf_score": 0.0994
+      },
+      {
+        "chunk_id": "chunking#c0",
+        "doc_id": "chunking",
+        "title": "Chunking for retrieval",
+        "text": "Chunking splits documents into retrievable passages. Chunks that are too large dilute the matching signal and waste context, while chunks that are too small can lose the sentence that explains a term.",
+        "score": 0.031746,
+        "rrf_score": 0.031746,
+        "bm25_rank": 3,
+        "tfidf_rank": 3,
+        "bm25_score": 1.788,
+        "tfidf_score": 0.0562
+      }
+    ],
+    "bm25_top": [
+      {
+        "chunk_id": "regularisation#c0",
+        "doc_id": "regularisation",
+        "title": "Regularisation",
+        "text": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail. L1 can shrink some coefficients exactly to zero, which helps feature selection. L2 shrinks coefficients smoothly and often stabilises correlated features. Tune the penalty strength with validation.",
+        "score": 14.312
+      },
+      {
+        "chunk_id": "embeddings#c0",
+        "doc_id": "embeddings",
+        "title": "Embeddings",
+        "text": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically. Similar meaning should produce nearby vectors, which enables semantic search.",
+        "score": 3.4572
+      },
+      {
+        "chunk_id": "chunking#c0",
+        "doc_id": "chunking",
+        "title": "Chunking for retrieval",
+        "text": "Chunking splits documents into retrievable passages. Chunks that are too large dilute the matching signal and waste context, while chunks that are too small can lose the sentence that explains a term.",
+        "score": 1.788
+      }
+    ],
+    "tfidf_top": [
+      {
+        "chunk_id": "regularisation#c0",
+        "doc_id": "regularisation",
+        "title": "Regularisation",
+        "text": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail. L1 can shrink some coefficients exactly to zero, which helps feature selection. L2 shrinks coefficients smoothly and often stabilises correlated features. Tune the penalty strength with validation.",
+        "score": 0.4449
+      },
+      {
+        "chunk_id": "embeddings#c0",
+        "doc_id": "embeddings",
+        "title": "Embeddings",
+        "text": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically. Similar meaning should produce nearby vectors, which enables semantic search.",
+        "score": 0.0994
+      },
+      {
+        "chunk_id": "chunking#c0",
+        "doc_id": "chunking",
+        "title": "Chunking for retrieval",
+        "text": "Chunking splits documents into retrievable passages. Chunks that are too large dilute the matching signal and waste context, while chunks that are too small can lose the sentence that explains a term.",
+        "score": 0.0562
+      }
+    ],
+    "top_tfidf_score": 0.4449,
+    "top_bm25_score": 14.312,
+    "term_coverage": 1.0,
+    "answer": "L1 can shrink some coefficients exactly to zero, which helps feature selection. [regularisation#c0] L2 shrinks coefficients smoothly and often stabilises correlated features. [regularisation#c0] Tune the penalty strength with validation. [regularisation#c0]",
+    "refused": false,
+    "citations": [
+      "regularisation#c0"
+    ]
+  },
+  {
+    "question": "AUC ranking thresholds calibrated probabilities rare positives",
+    "retrieved": [
+      {
+        "chunk_id": "roc-auc#c0",
+        "doc_id": "roc-auc",
+        "title": "ROC AUC",
+        "text": "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case. AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare.",
+        "score": 0.032787,
+        "rrf_score": 0.032787,
+        "bm25_rank": 1,
+        "tfidf_rank": 1,
+        "bm25_score": 14.6823,
+        "tfidf_score": 0.4661
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0.032258,
+        "rrf_score": 0.032258,
+        "bm25_rank": 2,
+        "tfidf_rank": 2,
+        "bm25_score": 7.2717,
+        "tfidf_score": 0.2281
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 0.031746,
+        "rrf_score": 0.031746,
+        "bm25_rank": 3,
+        "tfidf_rank": 3,
+        "bm25_score": 6.2001,
+        "tfidf_score": 0.1924
+      }
+    ],
+    "bm25_top": [
+      {
+        "chunk_id": "roc-auc#c0",
+        "doc_id": "roc-auc",
+        "title": "ROC AUC",
+        "text": "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case. AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare.",
+        "score": 14.6823
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 7.2717
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 6.2001
+      }
+    ],
+    "tfidf_top": [
+      {
+        "chunk_id": "roc-auc#c0",
+        "doc_id": "roc-auc",
+        "title": "ROC AUC",
+        "text": "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case. AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare.",
+        "score": 0.4661
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0.2281
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 0.1924
+      }
+    ],
+    "top_tfidf_score": 0.4661,
+    "top_bm25_score": 14.6823,
+    "term_coverage": 1.0,
+    "answer": "AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare. [roc-auc#c0] ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case. [roc-auc#c0] Ranking metrics such as AUC do not guarantee calibration. [calibration#c0]",
+    "refused": false,
+    "citations": [
+      "calibration#c0",
+      "roc-auc#c0"
+    ]
+  },
+  {
+    "question": "For rare disease screening, should we fear false alarms or missed cases more?",
+    "retrieved": [
+      {
+        "chunk_id": "precision-recall#c1",
+        "doc_id": "precision-recall",
+        "title": "Precision and recall",
+        "text": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+        "score": 0.032787,
+        "rrf_score": 0.032787,
+        "bm25_rank": 1,
+        "tfidf_rank": 1,
+        "bm25_score": 6.8596,
+        "tfidf_score": 0.258
+      },
+      {
+        "chunk_id": "precision-recall#c0",
+        "doc_id": "precision-recall",
+        "title": "Precision and recall",
+        "text": "Precision asks: of the cases the model flagged positive, how many were truly positive? Recall asks: of all truly positive cases, how many did the model find?",
+        "score": 0.032258,
+        "rrf_score": 0.032258,
+        "bm25_rank": 2,
+        "tfidf_rank": 2,
+        "bm25_score": 3.4358,
+        "tfidf_score": 0.1323
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 0.031498,
+        "rrf_score": 0.031498,
+        "bm25_rank": 3,
+        "tfidf_rank": 4,
+        "bm25_score": 2.2554,
+        "tfidf_score": 0.0779
+      }
+    ],
+    "bm25_top": [
+      {
+        "chunk_id": "precision-recall#c1",
+        "doc_id": "precision-recall",
+        "title": "Precision and recall",
+        "text": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+        "score": 6.8596
+      },
+      {
+        "chunk_id": "precision-recall#c0",
+        "doc_id": "precision-recall",
+        "title": "Precision and recall",
+        "text": "Precision asks: of the cases the model flagged positive, how many were truly positive? Recall asks: of all truly positive cases, how many did the model find?",
+        "score": 3.4358
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 2.2554
+      }
+    ],
+    "tfidf_top": [
+      {
+        "chunk_id": "precision-recall#c1",
+        "doc_id": "precision-recall",
+        "title": "Precision and recall",
+        "text": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+        "score": 0.258
+      },
+      {
+        "chunk_id": "precision-recall#c0",
+        "doc_id": "precision-recall",
+        "title": "Precision and recall",
+        "text": "Precision asks: of the cases the model flagged positive, how many were truly positive? Recall asks: of all truly positive cases, how many did the model find?",
+        "score": 0.1323
+      },
+      {
+        "chunk_id": "overfitting#c0",
+        "doc_id": "overfitting",
+        "title": "Overfitting controls",
+        "text": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data. Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. Adding model capacity without better validation usually makes the problem worse.",
+        "score": 0.0796
+      }
+    ],
+    "top_tfidf_score": 0.258,
+    "top_bm25_score": 6.8596,
+    "term_coverage": 0.4,
+    "answer": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone. [precision-recall#c1] Precision asks: of the cases the model flagged positive, how many were truly positive? [precision-recall#c0] Recall asks: of all truly positive cases, how many did the model find? [precision-recall#c0]",
+    "refused": false,
+    "citations": [
+      "precision-recall#c0",
+      "precision-recall#c1"
+    ]
+  },
+  {
+    "question": "What is the capital of France?",
+    "retrieved": [],
+    "bm25_top": [
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0.0
+      },
+      {
+        "chunk_id": "bias-variance#c1",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+        "score": 0.0
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0.0
+      }
+    ],
+    "tfidf_top": [
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0
+      },
+      {
+        "chunk_id": "bias-variance#c1",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+        "score": 0
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0
+      }
+    ],
+    "top_tfidf_score": 0.0,
+    "top_bm25_score": 0.0,
+    "term_coverage": 0.0,
+    "answer": "I do not have enough evidence in the knowledge base to answer that. Try asking about the ML interview topics covered in the corpus.",
+    "refused": true,
+    "citations": []
+  }
+]
