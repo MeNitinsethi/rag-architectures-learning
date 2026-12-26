@@ -5,7 +5,7 @@ in a single repository by Nitin Sethi / Unwrapping AI. The purpose is
 learning: each project is small enough to read end to end, uses original
 code, and is measured before the next architecture is added.
 
-No paid APIs or API keys are required for Projects 1–2; the whole series
+No paid APIs or API keys are required for Projects 1–3; the whole series
 is Python end to end. Later projects will state their requirements
 explicitly before anything is added.
 
@@ -15,7 +15,7 @@ explicitly before anything is added.
 |---|---|---|---|
 | 1 | [Naive RAG](project-01-naive-rag/) | Chunking, TF-IDF retrieval from scratch, grounded cited answers, refusal, recall@k evaluation | Built |
 | 2 | [Multi-Query RAG](project-02-multi-query-rag/) | Deterministic query expansion, per-variant retrieval, Reciprocal Rank Fusion | Built |
-| 3 | Hybrid Search RAG | Combining keyword (BM25-style) and vector retrieval | Planned |
+| 3 | [Hybrid Search RAG](project-03-hybrid-search-rag/) | BM25 keyword retrieval from scratch + TF-IDF, fused with Reciprocal Rank Fusion | Built |
 | 4 | Self-RAG | The system critiques its own retrieval and answer before responding | Planned |
 | 5 | Corrective RAG | Detecting weak retrieval and correcting it before answering | Planned |
 | 6 | GraphRAG | Entities and relationships as a graph for connected questions | Planned |
@@ -63,6 +63,22 @@ python3 -m unittest discover -s code -v
 Project 2 introduces a documented harder paraphrase question set and
 re-measures the Naive baseline on it: recall@3 0.9375 → 0.9688 and
 in-scope answered rate 0.8125 → 1.0000, refusal rate unchanged at 1.0000.
+
+## Run Project 3
+
+```bash
+cd project-03-hybrid-search-rag
+python3 code/hybrid_search_rag.py
+python3 -m unittest discover -s code -v
+```
+
+Project 3 adds a documented exact-term/acronym question set and measures
+Naive, Multi-Query and Hybrid on the harder paraphrase set, the
+exact-term set, and both combined. Hybrid matches Multi-Query on
+recall@3 (0.9688 harder set, 0.9821 combined) but not on answered rate
+(0.8125 vs 1.0000 on paraphrases): hybrid ranking and query expansion
+fix different failure modes. The exact-term set saturates at 1.0000 for
+every system, because TF-IDF is already lexical.
 
 ## Rules for this series
 

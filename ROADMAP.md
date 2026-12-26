@@ -7,7 +7,7 @@ its own folder, built and approved one by one.
 |---|---|---|---|
 | 1 | `project-01-naive-rag/` | Naive RAG | Can we retrieve evidence and answer only from it, with citations? |
 | 2 | `project-02-multi-query-rag/` | Multi-Query RAG | Does asking the question several ways find evidence one phrasing misses? **Built** — harder paraphrase set added, Naive baseline re-measured (recall@3 0.9375 → 0.9688, answered 0.8125 → 1.0000). |
-| 3 | `project-03-hybrid-search-rag/` | Hybrid Search RAG | Do keyword and vector retrieval cover each other's blind spots? |
+| 3 | `project-03-hybrid-search-rag/` | Hybrid Search RAG | Do keyword and vector retrieval cover each other's blind spots? **Built** — BM25 from scratch + TF-IDF, RRF fusion; exact-term set added, all three systems measured (hybrid recall@3 0.9821 combined, answered rate unchanged vs Naive). |
 | 4 | `project-04-self-rag/` | Self-RAG | Can the system judge whether its own evidence and answer are good enough? |
 | 5 | `project-05-corrective-rag/` | Corrective RAG | What happens when retrieval is weak — can the system detect and fix it? |
 | 6 | `project-06-graphrag/` | GraphRAG | Do entity relationships help questions that connect several documents? |
