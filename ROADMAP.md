@@ -1,0 +1,33 @@
+# Roadmap — 8 RAG Architectures, One Repository
+
+One GitHub project/repository for the whole series. Each architecture gets
+its own folder, built and approved one by one.
+
+| Order | Folder (planned) | Architecture | Core question it answers |
+|---|---|---|---|
+| 1 | `project-01-naive-rag/` | Naive RAG | Can we retrieve evidence and answer only from it, with citations? |
+| 2 | `project-02-multi-query-rag/` | Multi-Query RAG | Does asking the question several ways find evidence one phrasing misses? |
+| 3 | `project-03-hybrid-search-rag/` | Hybrid Search RAG | Do keyword and vector retrieval cover each other's blind spots? |
+| 4 | `project-04-self-rag/` | Self-RAG | Can the system judge whether its own evidence and answer are good enough? |
+| 5 | `project-05-corrective-rag/` | Corrective RAG | What happens when retrieval is weak — can the system detect and fix it? |
+| 6 | `project-06-graphrag/` | GraphRAG | Do entity relationships help questions that connect several documents? |
+| 7 | `project-07-agentic-rag/` | Agentic RAG | Can a planner choose retrieval steps and tools per question? |
+| 8 | `project-08-multi-hop-rag/` | Multi-Hop RAG | Can evidence be chained across documents for multi-step reasoning? |
+
+## Honest comparison rules
+
+1. **Same corpus first.** Every project starts from the same original
+   Unwrapping AI / ML-interview corpus used in Project 1.
+2. **Same evaluation principle.** Labelled questions with known relevant
+   documents; report recall@k and hit rate for retrieval, citation
+   grounding for answers, and refusal behaviour on out-of-scope questions.
+3. **No silent test changes.** If a harder question set is introduced
+   (Project 1 already saturates the first set), the change is documented
+   and earlier baselines are re-measured on the new set before any
+   improvement is claimed.
+4. **Zero paid APIs by default.** Any project that needs a model or API
+   must say so up front, with a free/local route preferred.
+5. **Approval gate.** Each project is approved before GitHub posting,
+   LinkedIn posting, or reel creation. Nothing is published automatically.
+6. **Original work.** Topic inspiration may come from public posts; code,
+   corpus text, diagrams, and explanations are written by us.
