@@ -5,7 +5,7 @@ in a single repository by Nitin Sethi / Unwrapping AI. The purpose is
 learning: each project is small enough to read end to end, uses original
 code, and is measured before the next architecture is added.
 
-No paid APIs or API keys are required for Projects 1–4; the whole series
+No paid APIs or API keys are required for Projects 1–5; the whole series
 is Python end to end. Later projects will state their requirements
 explicitly before anything is added.
 
@@ -17,7 +17,7 @@ explicitly before anything is added.
 | 2 | [Multi-Query RAG](project-02-multi-query-rag/) | Deterministic query expansion, per-variant retrieval, Reciprocal Rank Fusion | Built |
 | 3 | [Hybrid Search RAG](project-03-hybrid-search-rag/) | BM25 keyword retrieval from scratch + TF-IDF, fused with Reciprocal Rank Fusion | Built |
 | 4 | [Self-RAG](project-04-self-rag/) | Deterministic reflection loop: retrieve decision, chunk grading, support and usefulness checks, one revision, partial answers | Built |
-| 5 | Corrective RAG | Detecting weak retrieval and correcting it before answering | Planned |
+| 5 | [Corrective RAG](project-05-corrective-rag/) | Retrieval evaluator (Correct/Ambiguous/Incorrect), knowledge refinement, local fallback corpus | Built |
 | 6 | GraphRAG | Entities and relationships as a graph for connected questions | Planned |
 | 7 | Agentic RAG | A planner that chooses tools and retrieval steps | Planned |
 | 8 | Multi-Hop RAG | Chaining evidence across documents for multi-step questions | Planned |
@@ -96,6 +96,23 @@ partial questions with the gap stated, refuses all six lure questions, and
 drops the unsupported-sentence rate to 0.0000 (Naive 0.3623, Multi-Query
 0.2099, Hybrid 0.4353 grand total). Reflection here is a deterministic
 teaching simulation of Self-RAG's reflection tokens, not a trained model.
+
+## Run Project 5
+
+```bash
+cd project-05-corrective-rag
+python3 code/corrective_rag.py
+python3 -m unittest discover -s code -v
+```
+
+Project 5 adds a documented fallback-needed question set whose answers
+exist only in a local secondary corpus (simulating external search; no
+live web), and measures all five systems on the combined, reflection,
+fallback and grand-total sets. Corrective recall@3 reaches 1.0000 on the
+fallback set (earlier systems 0.0000) with answered rate 1.0000 and
+refusal 1.0000, while combined-set recall (0.9643) only matches Naive:
+correction buys coverage, not primary-corpus ranking. The fallback
+triggers on 0.5536 of grand-total questions.
 
 ## Rules for this series
 
