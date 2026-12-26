@@ -1,0 +1,4889 @@
+{
+  "method": {
+    "extraction": "documented entity lexicon + sentence co-occurrence; no LLM extraction",
+    "relationship_labels": "cue-word rules per sentence, default co_occurs_with",
+    "community_detection": "deterministic weighted label propagation, sorted asynchronous updates, smallest-label tie-break",
+    "summaries": "extractive representative sentences with chunk citations"
+  },
+  "stats": {
+    "entity_nodes": 51,
+    "chunk_nodes": 25,
+    "relationship_edges": 111,
+    "mention_edges": 105,
+    "communities": 11,
+    "community_sizes": [
+      9,
+      9,
+      9,
+      7,
+      5,
+      4,
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "isolated_entities": [
+      "monitoring",
+      "retraining"
+    ],
+    "max_degree": 13,
+    "top_entities_by_weighted_degree": [
+      {
+        "entity": "passages",
+        "weighted_degree": 14,
+        "degree": 9
+      },
+      {
+        "entity": "recall",
+        "weighted_degree": 14,
+        "degree": 11
+      },
+      {
+        "entity": "retrieval",
+        "weighted_degree": 14,
+        "degree": 9
+      },
+      {
+        "entity": "validation",
+        "weighted_degree": 13,
+        "degree": 13
+      },
+      {
+        "entity": "cross-validation",
+        "weighted_degree": 11,
+        "degree": 11
+      },
+      {
+        "entity": "feature selection",
+        "weighted_degree": 10,
+        "degree": 10
+      },
+      {
+        "entity": "roc auc",
+        "weighted_degree": 10,
+        "degree": 7
+      },
+      {
+        "entity": "threshold",
+        "weighted_degree": 10,
+        "degree": 7
+      },
+      {
+        "entity": "generalisation",
+        "weighted_degree": 8,
+        "degree": 6
+      },
+      {
+        "entity": "precision",
+        "weighted_degree": 8,
+        "degree": 6
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "accuracy",
+      "type": "entity",
+      "aliases": [
+        "accuracy",
+        "headline score"
+      ],
+      "degree": 4,
+      "weighted_degree": 5,
+      "community_id": 3,
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "precision-recall#c1"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "precision-recall"
+      ]
+    },
+    {
+      "id": "bias",
+      "type": "entity",
+      "aliases": [
+        "bias",
+        "high-bias",
+        "underfits",
+        "underfitting",
+        "too simple"
+      ],
+      "degree": 3,
+      "weighted_degree": 3,
+      "community_id": 4,
+      "chunk_ids": [
+        "bias-variance#c0",
+        "bias-variance#c1"
+      ],
+      "doc_ids": [
+        "bias-variance"
+      ]
+    },
+    {
+      "id": "calibration",
+      "type": "entity",
+      "aliases": [
+        "calibration",
+        "calibrated",
+        "reliability plots",
+        "reliability",
+        "probability is lying",
+        "trust the probability"
+      ],
+      "degree": 3,
+      "weighted_degree": 6,
+      "community_id": 6,
+      "chunk_ids": [
+        "calibration#c0",
+        "roc-auc#c0"
+      ],
+      "doc_ids": [
+        "calibration",
+        "roc-auc"
+      ]
+    },
+    {
+      "id": "chunking",
+      "type": "entity",
+      "aliases": [
+        "chunking",
+        "chunks",
+        "chunk",
+        "splitting documents",
+        "pieces of text"
+      ],
+      "degree": 3,
+      "weighted_degree": 4,
+      "community_id": 2,
+      "chunk_ids": [
+        "chunking#c0",
+        "chunking#c1"
+      ],
+      "doc_ids": [
+        "chunking"
+      ]
+    },
+    {
+      "id": "citations",
+      "type": "entity",
+      "aliases": [
+        "citation",
+        "citations",
+        "cited"
+      ],
+      "degree": 3,
+      "weighted_degree": 4,
+      "community_id": 2,
+      "chunk_ids": [
+        "chunking#c1",
+        "rag-basics#c0",
+        "rag-evaluation#c1"
+      ],
+      "doc_ids": [
+        "chunking",
+        "rag-basics",
+        "rag-evaluation"
+      ]
+    },
+    {
+      "id": "class imbalance",
+      "type": "entity",
+      "aliases": [
+        "class imbalance",
+        "rare positive",
+        "rare class",
+        "rare disease",
+        "rare cases",
+        "imbalanced"
+      ],
+      "degree": 7,
+      "weighted_degree": 7,
+      "community_id": 0,
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "class-imbalance#c1",
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "cross-validation"
+      ]
+    },
+    {
+      "id": "coefficients",
+      "type": "entity",
+      "aliases": [
+        "coefficients",
+        "coefficient"
+      ],
+      "degree": 3,
+      "weighted_degree": 3,
+      "community_id": 1,
+      "chunk_ids": [
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "regularisation"
+      ]
+    },
+    {
+      "id": "confusion matrix",
+      "type": "entity",
+      "aliases": [
+        "confusion matrix"
+      ],
+      "degree": 5,
+      "weighted_degree": 5,
+      "community_id": 3,
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ]
+    },
+    {
+      "id": "cross-validation",
+      "type": "entity",
+      "aliases": [
+        "cross-validation",
+        "cross validation",
+        "folds",
+        "fold"
+      ],
+      "degree": 11,
+      "weighted_degree": 11,
+      "community_id": 0,
+      "chunk_ids": [
+        "cross-validation#c0",
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "cross-validation",
+        "data-leakage"
+      ]
+    },
+    {
+      "id": "data leakage",
+      "type": "entity",
+      "aliases": [
+        "data leakage",
+        "leakage",
+        "leak",
+        "cheating",
+        "future answers"
+      ],
+      "degree": 6,
+      "weighted_degree": 6,
+      "community_id": 0,
+      "chunk_ids": [
+        "cross-validation#c0",
+        "data-leakage#c0",
+        "data-leakage#c1"
+      ],
+      "doc_ids": [
+        "cross-validation",
+        "data-leakage"
+      ]
+    },
+    {
+      "id": "distance models",
+      "type": "entity",
+      "aliases": [
+        "distance-based",
+        "distance models",
+        "distance calculation",
+        "distance"
+      ],
+      "degree": 2,
+      "weighted_degree": 2,
+      "community_id": 5,
+      "chunk_ids": [
+        "feature-scaling#c0"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ]
+    },
+    {
+      "id": "early stopping",
+      "type": "entity",
+      "aliases": [
+        "early stopping"
+      ],
+      "degree": 4,
+      "weighted_degree": 4,
+      "community_id": 1,
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ]
+    },
+    {
+      "id": "embeddings",
+      "type": "entity",
+      "aliases": [
+        "embedding",
+        "embeddings",
+        "semantic search",
+        "search by meaning",
+        "similar meaning"
+      ],
+      "degree": 1,
+      "weighted_degree": 2,
+      "community_id": 8,
+      "chunk_ids": [
+        "embeddings#c0",
+        "embeddings#c1"
+      ],
+      "doc_ids": [
+        "embeddings"
+      ]
+    },
+    {
+      "id": "feature scaling",
+      "type": "entity",
+      "aliases": [
+        "feature scaling",
+        "scaling",
+        "large-unit",
+        "big numbers dominate",
+        "units dominate"
+      ],
+      "degree": 3,
+      "weighted_degree": 3,
+      "community_id": 5,
+      "chunk_ids": [
+        "feature-scaling#c0",
+        "feature-scaling#c1"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ]
+    },
+    {
+      "id": "feature selection",
+      "type": "entity",
+      "aliases": [
+        "feature selection",
+        "feature selectors"
+      ],
+      "degree": 10,
+      "weighted_degree": 10,
+      "community_id": 1,
+      "chunk_ids": [
+        "data-leakage#c0",
+        "overfitting#c0",
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "data-leakage",
+        "overfitting",
+        "regularisation"
+      ]
+    },
+    {
+      "id": "generalisation",
+      "type": "entity",
+      "aliases": [
+        "generalisation",
+        "generalise",
+        "generalises",
+        "unseen data",
+        "new data"
+      ],
+      "degree": 6,
+      "weighted_degree": 8,
+      "community_id": 4,
+      "chunk_ids": [
+        "bias-variance#c0",
+        "cross-validation#c0",
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "cross-validation",
+        "overfitting"
+      ]
+    },
+    {
+      "id": "generator",
+      "type": "entity",
+      "aliases": [
+        "generator",
+        "fluent but wrong",
+        "made up answer"
+      ],
+      "degree": 4,
+      "weighted_degree": 6,
+      "community_id": 2,
+      "chunk_ids": [
+        "rag-basics#c0",
+        "rag-basics#c1"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ]
+    },
+    {
+      "id": "gradient models",
+      "type": "entity",
+      "aliases": [
+        "gradient-based",
+        "gradient updates"
+      ],
+      "degree": 2,
+      "weighted_degree": 2,
+      "community_id": 5,
+      "chunk_ids": [
+        "feature-scaling#c0"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ]
+    },
+    {
+      "id": "grouped folds",
+      "type": "entity",
+      "aliases": [
+        "grouped folds",
+        "repeated entities"
+      ],
+      "degree": 5,
+      "weighted_degree": 5,
+      "community_id": 0,
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ]
+    },
+    {
+      "id": "hit rate",
+      "type": "entity",
+      "aliases": [
+        "hit rate"
+      ],
+      "degree": 4,
+      "weighted_degree": 4,
+      "community_id": 2,
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ]
+    },
+    {
+      "id": "imputers",
+      "type": "entity",
+      "aliases": [
+        "imputers",
+        "imputer"
+      ],
+      "degree": 4,
+      "weighted_degree": 4,
+      "community_id": 0,
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ]
+    },
+    {
+      "id": "l1 penalty",
+      "type": "entity",
+      "aliases": [
+        "l1"
+      ],
+      "degree": 2,
+      "weighted_degree": 2,
+      "community_id": 1,
+      "chunk_ids": [
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "regularisation"
+      ]
+    },
+    {
+      "id": "l2 penalty",
+      "type": "entity",
+      "aliases": [
+        "l2"
+      ],
+      "degree": 1,
+      "weighted_degree": 1,
+      "community_id": 1,
+      "chunk_ids": [
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "regularisation"
+      ]
+    },
+    {
+      "id": "model capacity",
+      "type": "entity",
+      "aliases": [
+        "model capacity",
+        "capacity",
+        "complexity"
+      ],
+      "degree": 2,
+      "weighted_degree": 2,
+      "community_id": 1,
+      "chunk_ids": [
+        "overfitting#c0",
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "overfitting",
+        "regularisation"
+      ]
+    },
+    {
+      "id": "model drift",
+      "type": "entity",
+      "aliases": [
+        "model drift",
+        "drift",
+        "data changed",
+        "got worse over time"
+      ],
+      "degree": 1,
+      "weighted_degree": 1,
+      "community_id": 7,
+      "chunk_ids": [
+        "model-drift#c0"
+      ],
+      "doc_ids": [
+        "model-drift"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "type": "entity",
+      "aliases": [
+        "monitor",
+        "monitoring",
+        "watch"
+      ],
+      "degree": 0,
+      "weighted_degree": 0,
+      "community_id": 9,
+      "chunk_ids": [
+        "model-drift#c0"
+      ],
+      "doc_ids": [
+        "model-drift"
+      ]
+    },
+    {
+      "id": "noise",
+      "type": "entity",
+      "aliases": [
+        "noise",
+        "accidental patterns"
+      ],
+      "degree": 3,
+      "weighted_degree": 5,
+      "community_id": 4,
+      "chunk_ids": [
+        "bias-variance#c0",
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "overfitting"
+      ]
+    },
+    {
+      "id": "overfitting",
+      "type": "entity",
+      "aliases": [
+        "overfitting",
+        "memorise",
+        "memorising",
+        "memorizing"
+      ],
+      "degree": 3,
+      "weighted_degree": 5,
+      "community_id": 4,
+      "chunk_ids": [
+        "bias-variance#c0",
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "overfitting"
+      ]
+    },
+    {
+      "id": "passages",
+      "type": "entity",
+      "aliases": [
+        "passage",
+        "passages"
+      ],
+      "degree": 9,
+      "weighted_degree": 14,
+      "community_id": 2,
+      "chunk_ids": [
+        "chunking#c0",
+        "chunking#c1",
+        "rag-basics#c0",
+        "rag-basics#c1",
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "chunking",
+        "rag-basics",
+        "rag-evaluation"
+      ]
+    },
+    {
+      "id": "pr auc",
+      "type": "entity",
+      "aliases": [
+        "pr auc"
+      ],
+      "degree": 5,
+      "weighted_degree": 5,
+      "community_id": 3,
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ]
+    },
+    {
+      "id": "precision",
+      "type": "entity",
+      "aliases": [
+        "precision",
+        "false alarm",
+        "false alarms"
+      ],
+      "degree": 6,
+      "weighted_degree": 8,
+      "community_id": 3,
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "precision-recall#c0",
+        "precision-recall#c1"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "precision-recall"
+      ]
+    },
+    {
+      "id": "probabilities",
+      "type": "entity",
+      "aliases": [
+        "probabilities",
+        "probability",
+        "eighty percent"
+      ],
+      "degree": 4,
+      "weighted_degree": 7,
+      "community_id": 6,
+      "chunk_ids": [
+        "calibration#c0",
+        "roc-auc#c0"
+      ],
+      "doc_ids": [
+        "calibration",
+        "roc-auc"
+      ]
+    },
+    {
+      "id": "production",
+      "type": "entity",
+      "aliases": [
+        "production",
+        "deployment",
+        "after launch",
+        "launch"
+      ],
+      "degree": 1,
+      "weighted_degree": 1,
+      "community_id": 7,
+      "chunk_ids": [
+        "cross-validation#c0",
+        "model-drift#c0"
+      ],
+      "doc_ids": [
+        "cross-validation",
+        "model-drift"
+      ]
+    },
+    {
+      "id": "rag",
+      "type": "entity",
+      "aliases": [
+        "retrieval-augmented generation",
+        "rag",
+        "chatbot"
+      ],
+      "degree": 3,
+      "weighted_degree": 3,
+      "community_id": 2,
+      "chunk_ids": [
+        "rag-basics#c0",
+        "rag-basics#c1",
+        "rag-evaluation#c0",
+        "rag-evaluation#c1"
+      ],
+      "doc_ids": [
+        "rag-basics",
+        "rag-evaluation"
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "entity",
+      "aliases": [
+        "recall",
+        "missed case",
+        "missed cases",
+        "never finds"
+      ],
+      "degree": 11,
+      "weighted_degree": 14,
+      "community_id": 3,
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "precision-recall#c0",
+        "precision-recall#c1",
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "precision-recall",
+        "rag-evaluation"
+      ]
+    },
+    {
+      "id": "recall at k",
+      "type": "entity",
+      "aliases": [
+        "recall at k"
+      ],
+      "degree": 4,
+      "weighted_degree": 4,
+      "community_id": 2,
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ]
+    },
+    {
+      "id": "regularisation",
+      "type": "entity",
+      "aliases": [
+        "regularisation",
+        "regularization",
+        "penalises complexity",
+        "penalise complexity"
+      ],
+      "degree": 5,
+      "weighted_degree": 5,
+      "community_id": 1,
+      "chunk_ids": [
+        "overfitting#c0",
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "overfitting",
+        "regularisation"
+      ]
+    },
+    {
+      "id": "representative data",
+      "type": "entity",
+      "aliases": [
+        "representative data"
+      ],
+      "degree": 4,
+      "weighted_degree": 4,
+      "community_id": 1,
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ]
+    },
+    {
+      "id": "retraining",
+      "type": "entity",
+      "aliases": [
+        "retraining",
+        "retrain"
+      ],
+      "degree": 0,
+      "weighted_degree": 0,
+      "community_id": 10,
+      "chunk_ids": [
+        "model-drift#c0"
+      ],
+      "doc_ids": [
+        "model-drift"
+      ]
+    },
+    {
+      "id": "retrieval",
+      "type": "entity",
+      "aliases": [
+        "retrieval",
+        "retrieved",
+        "retrieves",
+        "search part",
+        "measure retrieval",
+        "test the search"
+      ],
+      "degree": 9,
+      "weighted_degree": 14,
+      "community_id": 2,
+      "chunk_ids": [
+        "chunking#c0",
+        "chunking#c1",
+        "rag-basics#c0",
+        "rag-basics#c1",
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "chunking",
+        "rag-basics",
+        "rag-evaluation"
+      ]
+    },
+    {
+      "id": "roc auc",
+      "type": "entity",
+      "aliases": [
+        "roc auc",
+        "auc",
+        "ranking quality",
+        "ranking"
+      ],
+      "degree": 7,
+      "weighted_degree": 10,
+      "community_id": 3,
+      "chunk_ids": [
+        "calibration#c0",
+        "class-imbalance#c0",
+        "roc-auc#c0",
+        "roc-auc#c1"
+      ],
+      "doc_ids": [
+        "calibration",
+        "class-imbalance",
+        "roc-auc"
+      ]
+    },
+    {
+      "id": "scalers",
+      "type": "entity",
+      "aliases": [
+        "scalers",
+        "scaler"
+      ],
+      "degree": 5,
+      "weighted_degree": 5,
+      "community_id": 0,
+      "chunk_ids": [
+        "data-leakage#c0",
+        "feature-scaling#c1"
+      ],
+      "doc_ids": [
+        "data-leakage",
+        "feature-scaling"
+      ]
+    },
+    {
+      "id": "stratified folds",
+      "type": "entity",
+      "aliases": [
+        "stratified"
+      ],
+      "degree": 5,
+      "weighted_degree": 5,
+      "community_id": 0,
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ]
+    },
+    {
+      "id": "target encoders",
+      "type": "entity",
+      "aliases": [
+        "target encoders",
+        "target encoder"
+      ],
+      "degree": 4,
+      "weighted_degree": 4,
+      "community_id": 0,
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ]
+    },
+    {
+      "id": "threshold",
+      "type": "entity",
+      "aliases": [
+        "threshold",
+        "thresholds",
+        "operating threshold"
+      ],
+      "degree": 7,
+      "weighted_degree": 10,
+      "community_id": 3,
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "precision-recall#c1",
+        "roc-auc#c0",
+        "roc-auc#c1"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "precision-recall",
+        "roc-auc"
+      ]
+    },
+    {
+      "id": "time-based splits",
+      "type": "entity",
+      "aliases": [
+        "time-based splits",
+        "time based",
+        "future must not leak"
+      ],
+      "degree": 5,
+      "weighted_degree": 5,
+      "community_id": 0,
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ]
+    },
+    {
+      "id": "tree models",
+      "type": "entity",
+      "aliases": [
+        "tree models",
+        "splits depend on order"
+      ],
+      "degree": 1,
+      "weighted_degree": 1,
+      "community_id": 5,
+      "chunk_ids": [
+        "feature-scaling#c0"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ]
+    },
+    {
+      "id": "unsupported answers",
+      "type": "entity",
+      "aliases": [
+        "unsupported",
+        "unsupported answer"
+      ],
+      "degree": 3,
+      "weighted_degree": 3,
+      "community_id": 2,
+      "chunk_ids": [
+        "rag-basics#c1"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ]
+    },
+    {
+      "id": "validation",
+      "type": "entity",
+      "aliases": [
+        "validation",
+        "held-out",
+        "held out"
+      ],
+      "degree": 13,
+      "weighted_degree": 13,
+      "community_id": 1,
+      "chunk_ids": [
+        "bias-variance#c1",
+        "calibration#c0",
+        "cross-validation#c0",
+        "data-leakage#c1",
+        "feature-scaling#c1",
+        "overfitting#c0",
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "calibration",
+        "cross-validation",
+        "data-leakage",
+        "feature-scaling",
+        "overfitting",
+        "regularisation"
+      ]
+    },
+    {
+      "id": "variance",
+      "type": "entity",
+      "aliases": [
+        "variance",
+        "high-variance",
+        "too flexible"
+      ],
+      "degree": 5,
+      "weighted_degree": 5,
+      "community_id": 4,
+      "chunk_ids": [
+        "bias-variance#c0",
+        "bias-variance#c1"
+      ],
+      "doc_ids": [
+        "bias-variance"
+      ]
+    },
+    {
+      "id": "vectors",
+      "type": "entity",
+      "aliases": [
+        "vector",
+        "vectors",
+        "nearby vectors"
+      ],
+      "degree": 1,
+      "weighted_degree": 2,
+      "community_id": 8,
+      "chunk_ids": [
+        "embeddings#c0"
+      ],
+      "doc_ids": [
+        "embeddings"
+      ]
+    },
+    {
+      "id": "bias-variance#c0",
+      "type": "chunk",
+      "doc_id": "bias-variance",
+      "title": "Bias and variance",
+      "entities": [
+        "bias",
+        "variance",
+        "overfitting",
+        "noise",
+        "generalisation"
+      ]
+    },
+    {
+      "id": "bias-variance#c1",
+      "type": "chunk",
+      "doc_id": "bias-variance",
+      "title": "Bias and variance",
+      "entities": [
+        "bias",
+        "variance",
+        "validation"
+      ]
+    },
+    {
+      "id": "overfitting#c0",
+      "type": "chunk",
+      "doc_id": "overfitting",
+      "title": "Overfitting controls",
+      "entities": [
+        "overfitting",
+        "noise",
+        "generalisation",
+        "regularisation",
+        "feature selection",
+        "early stopping",
+        "validation",
+        "representative data",
+        "model capacity"
+      ]
+    },
+    {
+      "id": "precision-recall#c0",
+      "type": "chunk",
+      "doc_id": "precision-recall",
+      "title": "Precision and recall",
+      "entities": [
+        "precision",
+        "recall"
+      ]
+    },
+    {
+      "id": "precision-recall#c1",
+      "type": "chunk",
+      "doc_id": "precision-recall",
+      "title": "Precision and recall",
+      "entities": [
+        "precision",
+        "recall",
+        "threshold",
+        "accuracy"
+      ]
+    },
+    {
+      "id": "roc-auc#c0",
+      "type": "chunk",
+      "doc_id": "roc-auc",
+      "title": "ROC AUC",
+      "entities": [
+        "threshold",
+        "roc auc",
+        "calibration",
+        "probabilities"
+      ]
+    },
+    {
+      "id": "roc-auc#c1",
+      "type": "chunk",
+      "doc_id": "roc-auc",
+      "title": "ROC AUC",
+      "entities": [
+        "threshold",
+        "roc auc"
+      ]
+    },
+    {
+      "id": "data-leakage#c0",
+      "type": "chunk",
+      "doc_id": "data-leakage",
+      "title": "Data leakage",
+      "entities": [
+        "feature selection",
+        "cross-validation",
+        "data leakage",
+        "target encoders",
+        "imputers",
+        "scalers"
+      ]
+    },
+    {
+      "id": "data-leakage#c1",
+      "type": "chunk",
+      "doc_id": "data-leakage",
+      "title": "Data leakage",
+      "entities": [
+        "validation",
+        "data leakage"
+      ]
+    },
+    {
+      "id": "cross-validation#c0",
+      "type": "chunk",
+      "doc_id": "cross-validation",
+      "title": "Cross-validation",
+      "entities": [
+        "generalisation",
+        "validation",
+        "cross-validation",
+        "stratified folds",
+        "grouped folds",
+        "time-based splits",
+        "data leakage",
+        "class imbalance",
+        "production"
+      ]
+    },
+    {
+      "id": "regularisation#c0",
+      "type": "chunk",
+      "doc_id": "regularisation",
+      "title": "Regularisation",
+      "entities": [
+        "regularisation",
+        "l1 penalty",
+        "l2 penalty",
+        "coefficients",
+        "feature selection",
+        "validation",
+        "model capacity"
+      ]
+    },
+    {
+      "id": "feature-scaling#c0",
+      "type": "chunk",
+      "doc_id": "feature-scaling",
+      "title": "Feature scaling",
+      "entities": [
+        "feature scaling",
+        "distance models",
+        "gradient models",
+        "tree models"
+      ]
+    },
+    {
+      "id": "feature-scaling#c1",
+      "type": "chunk",
+      "doc_id": "feature-scaling",
+      "title": "Feature scaling",
+      "entities": [
+        "validation",
+        "scalers",
+        "feature scaling"
+      ]
+    },
+    {
+      "id": "embeddings#c0",
+      "type": "chunk",
+      "doc_id": "embeddings",
+      "title": "Embeddings",
+      "entities": [
+        "embeddings",
+        "vectors"
+      ]
+    },
+    {
+      "id": "embeddings#c1",
+      "type": "chunk",
+      "doc_id": "embeddings",
+      "title": "Embeddings",
+      "entities": [
+        "embeddings"
+      ]
+    },
+    {
+      "id": "rag-basics#c0",
+      "type": "chunk",
+      "doc_id": "rag-basics",
+      "title": "RAG basics",
+      "entities": [
+        "passages",
+        "retrieval",
+        "rag",
+        "generator",
+        "citations"
+      ]
+    },
+    {
+      "id": "rag-basics#c1",
+      "type": "chunk",
+      "doc_id": "rag-basics",
+      "title": "RAG basics",
+      "entities": [
+        "passages",
+        "retrieval",
+        "rag",
+        "generator",
+        "unsupported answers"
+      ]
+    },
+    {
+      "id": "chunking#c0",
+      "type": "chunk",
+      "doc_id": "chunking",
+      "title": "Chunking for retrieval",
+      "entities": [
+        "chunking",
+        "passages",
+        "retrieval"
+      ]
+    },
+    {
+      "id": "chunking#c1",
+      "type": "chunk",
+      "doc_id": "chunking",
+      "title": "Chunking for retrieval",
+      "entities": [
+        "chunking",
+        "passages",
+        "retrieval",
+        "citations"
+      ]
+    },
+    {
+      "id": "rag-evaluation#c0",
+      "type": "chunk",
+      "doc_id": "rag-evaluation",
+      "title": "Evaluating RAG",
+      "entities": [
+        "recall",
+        "passages",
+        "retrieval",
+        "rag",
+        "recall at k",
+        "hit rate"
+      ]
+    },
+    {
+      "id": "rag-evaluation#c1",
+      "type": "chunk",
+      "doc_id": "rag-evaluation",
+      "title": "Evaluating RAG",
+      "entities": [
+        "rag",
+        "citations"
+      ]
+    },
+    {
+      "id": "class-imbalance#c0",
+      "type": "chunk",
+      "doc_id": "class-imbalance",
+      "title": "Class imbalance",
+      "entities": [
+        "precision",
+        "recall",
+        "threshold",
+        "roc auc",
+        "pr auc",
+        "confusion matrix",
+        "class imbalance",
+        "accuracy"
+      ]
+    },
+    {
+      "id": "class-imbalance#c1",
+      "type": "chunk",
+      "doc_id": "class-imbalance",
+      "title": "Class imbalance",
+      "entities": [
+        "class imbalance"
+      ]
+    },
+    {
+      "id": "calibration#c0",
+      "type": "chunk",
+      "doc_id": "calibration",
+      "title": "Probability calibration",
+      "entities": [
+        "validation",
+        "roc auc",
+        "calibration",
+        "probabilities"
+      ]
+    },
+    {
+      "id": "model-drift#c0",
+      "type": "chunk",
+      "doc_id": "model-drift",
+      "title": "Model drift",
+      "entities": [
+        "model drift",
+        "monitoring",
+        "retraining",
+        "production"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "accuracy",
+      "target": "class imbalance",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class."
+      ]
+    },
+    {
+      "source": "accuracy",
+      "target": "precision",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "precision-recall#c1"
+      ],
+      "doc_ids": [
+        "precision-recall"
+      ],
+      "sentences": [
+        "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone."
+      ]
+    },
+    {
+      "source": "accuracy",
+      "target": "recall",
+      "weight": 2,
+      "relation_types": [
+        "co_occurs_with",
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "precision-recall#c1"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "precision-recall"
+      ],
+      "sentences": [
+        "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+        "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class."
+      ]
+    },
+    {
+      "source": "accuracy",
+      "target": "threshold",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "precision-recall#c1"
+      ],
+      "doc_ids": [
+        "precision-recall"
+      ],
+      "sentences": [
+        "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone."
+      ]
+    },
+    {
+      "source": "bias",
+      "target": "generalisation",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c0"
+      ],
+      "doc_ids": [
+        "bias-variance"
+      ],
+      "sentences": [
+        "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data."
+      ]
+    },
+    {
+      "source": "bias",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c1"
+      ],
+      "doc_ids": [
+        "bias-variance"
+      ],
+      "sentences": [
+        "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance."
+      ]
+    },
+    {
+      "source": "bias",
+      "target": "variance",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c1"
+      ],
+      "doc_ids": [
+        "bias-variance"
+      ],
+      "sentences": [
+        "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance."
+      ]
+    },
+    {
+      "source": "calibration",
+      "target": "probabilities",
+      "weight": 3,
+      "relation_types": [
+        "co_occurs_with",
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "calibration#c0",
+        "roc-auc#c0"
+      ],
+      "doc_ids": [
+        "calibration",
+        "roc-auc"
+      ],
+      "sentences": [
+        "AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare.",
+        "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases.",
+        "Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions."
+      ]
+    },
+    {
+      "source": "calibration",
+      "target": "roc auc",
+      "weight": 2,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "calibration#c0",
+        "roc-auc#c0"
+      ],
+      "doc_ids": [
+        "calibration",
+        "roc-auc"
+      ],
+      "sentences": [
+        "AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare.",
+        "Ranking metrics such as AUC do not guarantee calibration."
+      ]
+    },
+    {
+      "source": "calibration",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "calibration#c0"
+      ],
+      "doc_ids": [
+        "calibration"
+      ],
+      "sentences": [
+        "Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions."
+      ]
+    },
+    {
+      "source": "chunking",
+      "target": "citations",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "chunking#c1"
+      ],
+      "doc_ids": [
+        "chunking"
+      ],
+      "sentences": [
+        "Preserve document and chunk identifiers so every retrieved passage can be cited and inspected."
+      ]
+    },
+    {
+      "source": "chunking",
+      "target": "passages",
+      "weight": 2,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "chunking#c0",
+        "chunking#c1"
+      ],
+      "doc_ids": [
+        "chunking"
+      ],
+      "sentences": [
+        "Chunking splits documents into retrievable passages.",
+        "Preserve document and chunk identifiers so every retrieved passage can be cited and inspected."
+      ]
+    },
+    {
+      "source": "chunking",
+      "target": "retrieval",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "chunking#c1"
+      ],
+      "doc_ids": [
+        "chunking"
+      ],
+      "sentences": [
+        "Preserve document and chunk identifiers so every retrieved passage can be cited and inspected."
+      ]
+    },
+    {
+      "source": "citations",
+      "target": "passages",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "chunking#c1"
+      ],
+      "doc_ids": [
+        "chunking"
+      ],
+      "sentences": [
+        "Preserve document and chunk identifiers so every retrieved passage can be cited and inspected."
+      ]
+    },
+    {
+      "source": "citations",
+      "target": "retrieval",
+      "weight": 2,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "chunking#c1",
+        "rag-basics#c0"
+      ],
+      "doc_ids": [
+        "chunking",
+        "rag-basics"
+      ],
+      "sentences": [
+        "The retrieval step grounds the answer and makes citations possible.",
+        "Preserve document and chunk identifiers so every retrieved passage can be cited and inspected."
+      ]
+    },
+    {
+      "source": "class imbalance",
+      "target": "cross-validation",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "class imbalance",
+      "target": "data leakage",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "class imbalance",
+      "target": "grouped folds",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "class imbalance",
+      "target": "recall",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class."
+      ]
+    },
+    {
+      "source": "class imbalance",
+      "target": "stratified folds",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "class imbalance",
+      "target": "time-based splits",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "coefficients",
+      "target": "feature selection",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "regularisation"
+      ],
+      "sentences": [
+        "L1 can shrink some coefficients exactly to zero, which helps feature selection."
+      ]
+    },
+    {
+      "source": "coefficients",
+      "target": "l1 penalty",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "regularisation"
+      ],
+      "sentences": [
+        "L1 can shrink some coefficients exactly to zero, which helps feature selection."
+      ]
+    },
+    {
+      "source": "coefficients",
+      "target": "l2 penalty",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "regularisation"
+      ],
+      "sentences": [
+        "L2 shrinks coefficients smoothly and often stabilises correlated features."
+      ]
+    },
+    {
+      "source": "confusion matrix",
+      "target": "pr auc",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "confusion matrix",
+      "target": "precision",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "confusion matrix",
+      "target": "recall",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "confusion matrix",
+      "target": "roc auc",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "confusion matrix",
+      "target": "threshold",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "data leakage",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "feature selection",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "generalisation",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Cross-validation estimates generalisation by repeatedly training on some folds and evaluating on held-out folds."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "grouped folds",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "imputers",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "scalers",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "stratified folds",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "target encoders",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "time-based splits",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "cross-validation",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Cross-validation estimates generalisation by repeatedly training on some folds and evaluating on held-out folds."
+      ]
+    },
+    {
+      "source": "data leakage",
+      "target": "grouped folds",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "data leakage",
+      "target": "stratified folds",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "data leakage",
+      "target": "time-based splits",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "data leakage",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "data-leakage#c1"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Suspiciously perfect validation scores are a reason to audit leakage before celebrating."
+      ]
+    },
+    {
+      "source": "distance models",
+      "target": "feature scaling",
+      "weight": 1,
+      "relation_types": [
+        "affects_or_depends_on"
+      ],
+      "chunk_ids": [
+        "feature-scaling#c0"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ],
+      "sentences": [
+        "Feature scaling matters for distance-based and gradient-based models because a large-unit feature can dominate distance or updates."
+      ]
+    },
+    {
+      "source": "distance models",
+      "target": "gradient models",
+      "weight": 1,
+      "relation_types": [
+        "affects_or_depends_on"
+      ],
+      "chunk_ids": [
+        "feature-scaling#c0"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ],
+      "sentences": [
+        "Feature scaling matters for distance-based and gradient-based models because a large-unit feature can dominate distance or updates."
+      ]
+    },
+    {
+      "source": "early stopping",
+      "target": "feature selection",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "early stopping",
+      "target": "regularisation",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "early stopping",
+      "target": "representative data",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "early stopping",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "embeddings",
+      "target": "vectors",
+      "weight": 2,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "embeddings#c0"
+      ],
+      "doc_ids": [
+        "embeddings"
+      ],
+      "sentences": [
+        "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically.",
+        "Similar meaning should produce nearby vectors, which enables semantic search."
+      ]
+    },
+    {
+      "source": "feature scaling",
+      "target": "gradient models",
+      "weight": 1,
+      "relation_types": [
+        "affects_or_depends_on"
+      ],
+      "chunk_ids": [
+        "feature-scaling#c0"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ],
+      "sentences": [
+        "Feature scaling matters for distance-based and gradient-based models because a large-unit feature can dominate distance or updates."
+      ]
+    },
+    {
+      "source": "feature scaling",
+      "target": "tree models",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "feature-scaling#c0"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ],
+      "sentences": [
+        "Tree models usually do not need scaling because splits depend on order rather than magnitude."
+      ]
+    },
+    {
+      "source": "feature selection",
+      "target": "imputers",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "feature selection",
+      "target": "l1 penalty",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "regularisation"
+      ],
+      "sentences": [
+        "L1 can shrink some coefficients exactly to zero, which helps feature selection."
+      ]
+    },
+    {
+      "source": "feature selection",
+      "target": "regularisation",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "feature selection",
+      "target": "representative data",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "feature selection",
+      "target": "scalers",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "feature selection",
+      "target": "target encoders",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "feature selection",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "generalisation",
+      "target": "noise",
+      "weight": 2,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c0",
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "overfitting"
+      ],
+      "sentences": [
+        "Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "Overfitting means the model learns noise or accidental patterns that do not repeat in new data."
+      ]
+    },
+    {
+      "source": "generalisation",
+      "target": "overfitting",
+      "weight": 2,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c0",
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "overfitting"
+      ],
+      "sentences": [
+        "Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "Overfitting means the model learns noise or accidental patterns that do not repeat in new data."
+      ]
+    },
+    {
+      "source": "generalisation",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Cross-validation estimates generalisation by repeatedly training on some folds and evaluating on held-out folds."
+      ]
+    },
+    {
+      "source": "generalisation",
+      "target": "variance",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c0"
+      ],
+      "doc_ids": [
+        "bias-variance"
+      ],
+      "sentences": [
+        "Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly."
+      ]
+    },
+    {
+      "source": "generator",
+      "target": "passages",
+      "weight": 2,
+      "relation_types": [
+        "measures_or_estimates",
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "rag-basics#c0",
+        "rag-basics#c1"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ],
+      "sentences": [
+        "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence.",
+        "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer."
+      ]
+    },
+    {
+      "source": "generator",
+      "target": "rag",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-basics#c0"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ],
+      "sentences": [
+        "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence."
+      ]
+    },
+    {
+      "source": "generator",
+      "target": "retrieval",
+      "weight": 2,
+      "relation_types": [
+        "measures_or_estimates",
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "rag-basics#c0",
+        "rag-basics#c1"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ],
+      "sentences": [
+        "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence.",
+        "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer."
+      ]
+    },
+    {
+      "source": "generator",
+      "target": "unsupported answers",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "rag-basics#c1"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ],
+      "sentences": [
+        "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer."
+      ]
+    },
+    {
+      "source": "grouped folds",
+      "target": "stratified folds",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "grouped folds",
+      "target": "time-based splits",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "hit rate",
+      "target": "passages",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "hit rate",
+      "target": "recall",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "hit rate",
+      "target": "recall at k",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "hit rate",
+      "target": "retrieval",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "imputers",
+      "target": "scalers",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "imputers",
+      "target": "target encoders",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "model capacity",
+      "target": "regularisation",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "regularisation#c0"
+      ],
+      "doc_ids": [
+        "regularisation"
+      ],
+      "sentences": [
+        "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail."
+      ]
+    },
+    {
+      "source": "model capacity",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Adding model capacity without better validation usually makes the problem worse."
+      ]
+    },
+    {
+      "source": "model drift",
+      "target": "production",
+      "weight": 1,
+      "relation_types": [
+        "affects_or_depends_on"
+      ],
+      "chunk_ids": [
+        "model-drift#c0"
+      ],
+      "doc_ids": [
+        "model-drift"
+      ],
+      "sentences": [
+        "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment."
+      ]
+    },
+    {
+      "source": "noise",
+      "target": "overfitting",
+      "weight": 2,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c0",
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "overfitting"
+      ],
+      "sentences": [
+        "Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "Overfitting means the model learns noise or accidental patterns that do not repeat in new data."
+      ]
+    },
+    {
+      "source": "noise",
+      "target": "variance",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c0"
+      ],
+      "doc_ids": [
+        "bias-variance"
+      ],
+      "sentences": [
+        "Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly."
+      ]
+    },
+    {
+      "source": "overfitting",
+      "target": "variance",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c0"
+      ],
+      "doc_ids": [
+        "bias-variance"
+      ],
+      "sentences": [
+        "Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly."
+      ]
+    },
+    {
+      "source": "passages",
+      "target": "rag",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-basics#c0"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ],
+      "sentences": [
+        "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence."
+      ]
+    },
+    {
+      "source": "passages",
+      "target": "recall",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "passages",
+      "target": "recall at k",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "passages",
+      "target": "retrieval",
+      "weight": 4,
+      "relation_types": [
+        "co_occurs_with",
+        "measures_or_estimates",
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "chunking#c1",
+        "rag-basics#c0",
+        "rag-basics#c1",
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "chunking",
+        "rag-basics",
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence.",
+        "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer.",
+        "Preserve document and chunk identifiers so every retrieved passage can be cited and inspected.",
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "passages",
+      "target": "unsupported answers",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "rag-basics#c1"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ],
+      "sentences": [
+        "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer."
+      ]
+    },
+    {
+      "source": "pr auc",
+      "target": "precision",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "pr auc",
+      "target": "recall",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "pr auc",
+      "target": "roc auc",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "pr auc",
+      "target": "threshold",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "precision",
+      "target": "recall",
+      "weight": 2,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "precision-recall#c1"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "precision-recall"
+      ],
+      "sentences": [
+        "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "precision",
+      "target": "roc auc",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "precision",
+      "target": "threshold",
+      "weight": 2,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "precision-recall#c1"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "precision-recall"
+      ],
+      "sentences": [
+        "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "probabilities",
+      "target": "roc auc",
+      "weight": 2,
+      "relation_types": [
+        "co_occurs_with",
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "roc-auc#c0"
+      ],
+      "doc_ids": [
+        "roc-auc"
+      ],
+      "sentences": [
+        "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case.",
+        "AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare."
+      ]
+    },
+    {
+      "source": "probabilities",
+      "target": "threshold",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "roc-auc#c0"
+      ],
+      "doc_ids": [
+        "roc-auc"
+      ],
+      "sentences": [
+        "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case."
+      ]
+    },
+    {
+      "source": "probabilities",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "calibration#c0"
+      ],
+      "doc_ids": [
+        "calibration"
+      ],
+      "sentences": [
+        "Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions."
+      ]
+    },
+    {
+      "source": "rag",
+      "target": "retrieval",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-basics#c0"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ],
+      "sentences": [
+        "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence."
+      ]
+    },
+    {
+      "source": "recall",
+      "target": "recall at k",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "recall",
+      "target": "retrieval",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "recall",
+      "target": "roc auc",
+      "weight": 1,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance"
+      ],
+      "sentences": [
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "recall",
+      "target": "threshold",
+      "weight": 2,
+      "relation_types": [
+        "decision_tradeoff"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "precision-recall#c1"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "precision-recall"
+      ],
+      "sentences": [
+        "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "recall at k",
+      "target": "retrieval",
+      "weight": 1,
+      "relation_types": [
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "rag-evaluation#c0"
+      ],
+      "doc_ids": [
+        "rag-evaluation"
+      ],
+      "sentences": [
+        "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found."
+      ]
+    },
+    {
+      "source": "regularisation",
+      "target": "representative data",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "regularisation",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "representative data",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "controls_or_supports"
+      ],
+      "chunk_ids": [
+        "overfitting#c0"
+      ],
+      "doc_ids": [
+        "overfitting"
+      ],
+      "sentences": [
+        "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation."
+      ]
+    },
+    {
+      "source": "retrieval",
+      "target": "unsupported answers",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "rag-basics#c1"
+      ],
+      "doc_ids": [
+        "rag-basics"
+      ],
+      "sentences": [
+        "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer."
+      ]
+    },
+    {
+      "source": "roc auc",
+      "target": "threshold",
+      "weight": 2,
+      "relation_types": [
+        "decision_tradeoff",
+        "measures_or_estimates"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "roc-auc#c0"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "roc-auc"
+      ],
+      "sentences": [
+        "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case.",
+        "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix."
+      ]
+    },
+    {
+      "source": "scalers",
+      "target": "target encoders",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "data-leakage#c0"
+      ],
+      "doc_ids": [
+        "data-leakage"
+      ],
+      "sentences": [
+        "Fit imputers, scalers, feature selectors, and target encoders inside each training fold."
+      ]
+    },
+    {
+      "source": "scalers",
+      "target": "validation",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "feature-scaling#c1"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ],
+      "sentences": [
+        "Fit the scaler on training data only, then apply the same transform to validation and serving."
+      ]
+    },
+    {
+      "source": "stratified folds",
+      "target": "time-based splits",
+      "weight": 1,
+      "relation_types": [
+        "risk_or_protection"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0"
+      ],
+      "doc_ids": [
+        "cross-validation"
+      ],
+      "sentences": [
+        "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training."
+      ]
+    },
+    {
+      "source": "validation",
+      "target": "variance",
+      "weight": 1,
+      "relation_types": [
+        "co_occurs_with"
+      ],
+      "chunk_ids": [
+        "bias-variance#c1"
+      ],
+      "doc_ids": [
+        "bias-variance"
+      ],
+      "sentences": [
+        "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance."
+      ]
+    }
+  ],
+  "mention_edges": [
+    {
+      "source": "bias-variance#c0",
+      "target": "bias",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "bias-variance#c0",
+      "target": "variance",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "bias-variance#c0",
+      "target": "overfitting",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "bias-variance#c0",
+      "target": "noise",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "bias-variance#c0",
+      "target": "generalisation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "bias-variance#c1",
+      "target": "bias",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "bias-variance#c1",
+      "target": "variance",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "bias-variance#c1",
+      "target": "validation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "calibration#c0",
+      "target": "validation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "calibration#c0",
+      "target": "roc auc",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "calibration#c0",
+      "target": "calibration",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "calibration#c0",
+      "target": "probabilities",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "chunking#c0",
+      "target": "chunking",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "chunking#c0",
+      "target": "passages",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "chunking#c0",
+      "target": "retrieval",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "chunking#c1",
+      "target": "chunking",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "chunking#c1",
+      "target": "passages",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "chunking#c1",
+      "target": "retrieval",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "chunking#c1",
+      "target": "citations",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "class-imbalance#c0",
+      "target": "precision",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "class-imbalance#c0",
+      "target": "recall",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "class-imbalance#c0",
+      "target": "threshold",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "class-imbalance#c0",
+      "target": "roc auc",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "class-imbalance#c0",
+      "target": "pr auc",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "class-imbalance#c0",
+      "target": "confusion matrix",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "class-imbalance#c0",
+      "target": "class imbalance",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "class-imbalance#c0",
+      "target": "accuracy",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "class-imbalance#c1",
+      "target": "class imbalance",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "cross-validation#c0",
+      "target": "generalisation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "cross-validation#c0",
+      "target": "validation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "cross-validation#c0",
+      "target": "cross-validation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "cross-validation#c0",
+      "target": "stratified folds",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "cross-validation#c0",
+      "target": "grouped folds",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "cross-validation#c0",
+      "target": "time-based splits",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "cross-validation#c0",
+      "target": "data leakage",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "cross-validation#c0",
+      "target": "class imbalance",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "cross-validation#c0",
+      "target": "production",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "data-leakage#c0",
+      "target": "feature selection",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "data-leakage#c0",
+      "target": "cross-validation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "data-leakage#c0",
+      "target": "data leakage",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "data-leakage#c0",
+      "target": "target encoders",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "data-leakage#c0",
+      "target": "imputers",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "data-leakage#c0",
+      "target": "scalers",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "data-leakage#c1",
+      "target": "validation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "data-leakage#c1",
+      "target": "data leakage",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "embeddings#c0",
+      "target": "embeddings",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "embeddings#c0",
+      "target": "vectors",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "embeddings#c1",
+      "target": "embeddings",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "feature-scaling#c0",
+      "target": "feature scaling",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "feature-scaling#c0",
+      "target": "distance models",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "feature-scaling#c0",
+      "target": "gradient models",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "feature-scaling#c0",
+      "target": "tree models",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "feature-scaling#c1",
+      "target": "validation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "feature-scaling#c1",
+      "target": "scalers",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "feature-scaling#c1",
+      "target": "feature scaling",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "model-drift#c0",
+      "target": "model drift",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "model-drift#c0",
+      "target": "monitoring",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "model-drift#c0",
+      "target": "retraining",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "model-drift#c0",
+      "target": "production",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "overfitting#c0",
+      "target": "overfitting",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "overfitting#c0",
+      "target": "noise",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "overfitting#c0",
+      "target": "generalisation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "overfitting#c0",
+      "target": "regularisation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "overfitting#c0",
+      "target": "feature selection",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "overfitting#c0",
+      "target": "early stopping",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "overfitting#c0",
+      "target": "validation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "overfitting#c0",
+      "target": "representative data",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "overfitting#c0",
+      "target": "model capacity",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "precision-recall#c0",
+      "target": "precision",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "precision-recall#c0",
+      "target": "recall",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "precision-recall#c1",
+      "target": "precision",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "precision-recall#c1",
+      "target": "recall",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "precision-recall#c1",
+      "target": "threshold",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "precision-recall#c1",
+      "target": "accuracy",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c0",
+      "target": "passages",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c0",
+      "target": "retrieval",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c0",
+      "target": "rag",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c0",
+      "target": "generator",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c0",
+      "target": "citations",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c1",
+      "target": "passages",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c1",
+      "target": "retrieval",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c1",
+      "target": "rag",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c1",
+      "target": "generator",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-basics#c1",
+      "target": "unsupported answers",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-evaluation#c0",
+      "target": "recall",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-evaluation#c0",
+      "target": "passages",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-evaluation#c0",
+      "target": "retrieval",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-evaluation#c0",
+      "target": "rag",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-evaluation#c0",
+      "target": "recall at k",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-evaluation#c0",
+      "target": "hit rate",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-evaluation#c1",
+      "target": "rag",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "rag-evaluation#c1",
+      "target": "citations",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "regularisation#c0",
+      "target": "regularisation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "regularisation#c0",
+      "target": "l1 penalty",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "regularisation#c0",
+      "target": "l2 penalty",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "regularisation#c0",
+      "target": "coefficients",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "regularisation#c0",
+      "target": "feature selection",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "regularisation#c0",
+      "target": "validation",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "regularisation#c0",
+      "target": "model capacity",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "roc-auc#c0",
+      "target": "threshold",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "roc-auc#c0",
+      "target": "roc auc",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "roc-auc#c0",
+      "target": "calibration",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "roc-auc#c0",
+      "target": "probabilities",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "roc-auc#c1",
+      "target": "threshold",
+      "relation_types": [
+        "mentions"
+      ]
+    },
+    {
+      "source": "roc-auc#c1",
+      "target": "roc auc",
+      "relation_types": [
+        "mentions"
+      ]
+    }
+  ],
+  "communities": [
+    {
+      "id": 0,
+      "label": "data leakage",
+      "entities": [
+        "class imbalance",
+        "cross-validation",
+        "data leakage",
+        "grouped folds",
+        "imputers",
+        "scalers",
+        "stratified folds",
+        "target encoders",
+        "time-based splits"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "cross-validation",
+        "data-leakage",
+        "feature-scaling"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "class-imbalance#c1",
+        "cross-validation#c0",
+        "data-leakage#c0",
+        "data-leakage#c1",
+        "feature-scaling#c1"
+      ]
+    },
+    {
+      "id": 1,
+      "label": "feature selection",
+      "entities": [
+        "coefficients",
+        "early stopping",
+        "feature selection",
+        "l1 penalty",
+        "l2 penalty",
+        "model capacity",
+        "regularisation",
+        "representative data",
+        "validation"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "calibration",
+        "cross-validation",
+        "data-leakage",
+        "feature-scaling",
+        "overfitting",
+        "regularisation"
+      ],
+      "chunk_ids": [
+        "bias-variance#c1",
+        "calibration#c0",
+        "cross-validation#c0",
+        "data-leakage#c0",
+        "data-leakage#c1",
+        "feature-scaling#c1",
+        "overfitting#c0",
+        "regularisation#c0"
+      ]
+    },
+    {
+      "id": 2,
+      "label": "passages",
+      "entities": [
+        "chunking",
+        "citations",
+        "generator",
+        "hit rate",
+        "passages",
+        "rag",
+        "recall at k",
+        "retrieval",
+        "unsupported answers"
+      ],
+      "doc_ids": [
+        "chunking",
+        "rag-basics",
+        "rag-evaluation"
+      ],
+      "chunk_ids": [
+        "chunking#c0",
+        "chunking#c1",
+        "rag-basics#c0",
+        "rag-basics#c1",
+        "rag-evaluation#c0",
+        "rag-evaluation#c1"
+      ]
+    },
+    {
+      "id": 3,
+      "label": "recall",
+      "entities": [
+        "accuracy",
+        "confusion matrix",
+        "pr auc",
+        "precision",
+        "recall",
+        "roc auc",
+        "threshold"
+      ],
+      "doc_ids": [
+        "calibration",
+        "class-imbalance",
+        "precision-recall",
+        "rag-evaluation",
+        "roc-auc"
+      ],
+      "chunk_ids": [
+        "calibration#c0",
+        "class-imbalance#c0",
+        "precision-recall#c0",
+        "precision-recall#c1",
+        "rag-evaluation#c0",
+        "roc-auc#c0",
+        "roc-auc#c1"
+      ]
+    },
+    {
+      "id": 4,
+      "label": "noise",
+      "entities": [
+        "bias",
+        "generalisation",
+        "noise",
+        "overfitting",
+        "variance"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "cross-validation",
+        "overfitting"
+      ],
+      "chunk_ids": [
+        "bias-variance#c0",
+        "bias-variance#c1",
+        "cross-validation#c0",
+        "overfitting#c0"
+      ]
+    },
+    {
+      "id": 5,
+      "label": "feature scaling",
+      "entities": [
+        "distance models",
+        "feature scaling",
+        "gradient models",
+        "tree models"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ],
+      "chunk_ids": [
+        "feature-scaling#c0",
+        "feature-scaling#c1"
+      ]
+    },
+    {
+      "id": 6,
+      "label": "probabilities",
+      "entities": [
+        "calibration",
+        "probabilities"
+      ],
+      "doc_ids": [
+        "calibration",
+        "roc-auc"
+      ],
+      "chunk_ids": [
+        "calibration#c0",
+        "roc-auc#c0"
+      ]
+    },
+    {
+      "id": 7,
+      "label": "production",
+      "entities": [
+        "model drift",
+        "production"
+      ],
+      "doc_ids": [
+        "cross-validation",
+        "model-drift"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0",
+        "model-drift#c0"
+      ]
+    },
+    {
+      "id": 8,
+      "label": "vectors",
+      "entities": [
+        "embeddings",
+        "vectors"
+      ],
+      "doc_ids": [
+        "embeddings"
+      ],
+      "chunk_ids": [
+        "embeddings#c0",
+        "embeddings#c1"
+      ]
+    },
+    {
+      "id": 9,
+      "label": "monitoring",
+      "entities": [
+        "monitoring"
+      ],
+      "doc_ids": [
+        "model-drift"
+      ],
+      "chunk_ids": [
+        "model-drift#c0"
+      ]
+    },
+    {
+      "id": 10,
+      "label": "retraining",
+      "entities": [
+        "retraining"
+      ],
+      "doc_ids": [
+        "model-drift"
+      ],
+      "chunk_ids": [
+        "model-drift#c0"
+      ]
+    }
+  ],
+  "community_summaries": [
+    {
+      "community_id": 0,
+      "label": "data leakage",
+      "top_entities": [
+        "cross-validation",
+        "class imbalance",
+        "data leakage",
+        "grouped folds",
+        "scalers",
+        "stratified folds",
+        "time-based splits",
+        "imputers"
+      ],
+      "entities": [
+        "class imbalance",
+        "cross-validation",
+        "data leakage",
+        "grouped folds",
+        "imputers",
+        "scalers",
+        "stratified folds",
+        "target encoders",
+        "time-based splits"
+      ],
+      "doc_ids": [
+        "class-imbalance",
+        "cross-validation",
+        "data-leakage",
+        "feature-scaling"
+      ],
+      "chunk_ids": [
+        "class-imbalance#c0",
+        "class-imbalance#c1",
+        "cross-validation#c0",
+        "data-leakage#c0",
+        "data-leakage#c1",
+        "feature-scaling#c1"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training.",
+          "citation": "cross-validation#c0",
+          "doc_id": "cross-validation",
+          "entities": [
+            "class imbalance",
+            "cross-validation",
+            "data leakage",
+            "grouped folds",
+            "stratified folds",
+            "time-based splits"
+          ]
+        },
+        {
+          "sentence": "Fit imputers, scalers, feature selectors, and target encoders inside each training fold.",
+          "citation": "data-leakage#c0",
+          "doc_id": "data-leakage",
+          "entities": [
+            "cross-validation",
+            "imputers",
+            "scalers",
+            "target encoders"
+          ]
+        },
+        {
+          "sentence": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class.",
+          "citation": "class-imbalance#c0",
+          "doc_id": "class-imbalance",
+          "entities": [
+            "class imbalance"
+          ]
+        }
+      ],
+      "summary": "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training. [cross-validation#c0] Fit imputers, scalers, feature selectors, and target encoders inside each training fold. [data-leakage#c0] With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. [class-imbalance#c0]"
+    },
+    {
+      "community_id": 1,
+      "label": "feature selection",
+      "top_entities": [
+        "validation",
+        "feature selection",
+        "regularisation",
+        "early stopping",
+        "representative data",
+        "coefficients",
+        "l1 penalty",
+        "model capacity"
+      ],
+      "entities": [
+        "coefficients",
+        "early stopping",
+        "feature selection",
+        "l1 penalty",
+        "l2 penalty",
+        "model capacity",
+        "regularisation",
+        "representative data",
+        "validation"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "calibration",
+        "cross-validation",
+        "data-leakage",
+        "feature-scaling",
+        "overfitting",
+        "regularisation"
+      ],
+      "chunk_ids": [
+        "bias-variance#c1",
+        "calibration#c0",
+        "cross-validation#c0",
+        "data-leakage#c0",
+        "data-leakage#c1",
+        "feature-scaling#c1",
+        "overfitting#c0",
+        "regularisation#c0"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation.",
+          "citation": "overfitting#c0",
+          "doc_id": "overfitting",
+          "entities": [
+            "early stopping",
+            "feature selection",
+            "regularisation",
+            "representative data",
+            "validation"
+          ]
+        },
+        {
+          "sentence": "L1 can shrink some coefficients exactly to zero, which helps feature selection.",
+          "citation": "regularisation#c0",
+          "doc_id": "regularisation",
+          "entities": [
+            "coefficients",
+            "feature selection",
+            "l1 penalty"
+          ]
+        },
+        {
+          "sentence": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+          "citation": "bias-variance#c1",
+          "doc_id": "bias-variance",
+          "entities": [
+            "validation"
+          ]
+        }
+      ],
+      "summary": "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. [overfitting#c0] L1 can shrink some coefficients exactly to zero, which helps feature selection. [regularisation#c0] In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance. [bias-variance#c1]"
+    },
+    {
+      "community_id": 2,
+      "label": "passages",
+      "top_entities": [
+        "passages",
+        "retrieval",
+        "generator",
+        "hit rate",
+        "recall at k",
+        "chunking",
+        "citations",
+        "rag"
+      ],
+      "entities": [
+        "chunking",
+        "citations",
+        "generator",
+        "hit rate",
+        "passages",
+        "rag",
+        "recall at k",
+        "retrieval",
+        "unsupported answers"
+      ],
+      "doc_ids": [
+        "chunking",
+        "rag-basics",
+        "rag-evaluation"
+      ],
+      "chunk_ids": [
+        "chunking#c0",
+        "chunking#c1",
+        "rag-basics#c0",
+        "rag-basics#c1",
+        "rag-evaluation#c0",
+        "rag-evaluation#c1"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence.",
+          "citation": "rag-basics#c0",
+          "doc_id": "rag-basics",
+          "entities": [
+            "generator",
+            "passages",
+            "rag",
+            "retrieval"
+          ]
+        },
+        {
+          "sentence": "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer.",
+          "citation": "rag-basics#c1",
+          "doc_id": "rag-basics",
+          "entities": [
+            "generator",
+            "passages",
+            "retrieval",
+            "unsupported answers"
+          ]
+        },
+        {
+          "sentence": "Preserve document and chunk identifiers so every retrieved passage can be cited and inspected.",
+          "citation": "chunking#c1",
+          "doc_id": "chunking",
+          "entities": [
+            "chunking",
+            "citations",
+            "passages",
+            "retrieval"
+          ]
+        }
+      ],
+      "summary": "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence. [rag-basics#c0] If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer. [rag-basics#c1] Preserve document and chunk identifiers so every retrieved passage can be cited and inspected. [chunking#c1]"
+    },
+    {
+      "community_id": 3,
+      "label": "recall",
+      "top_entities": [
+        "recall",
+        "roc auc",
+        "threshold",
+        "precision",
+        "confusion matrix",
+        "pr auc",
+        "accuracy"
+      ],
+      "entities": [
+        "accuracy",
+        "confusion matrix",
+        "pr auc",
+        "precision",
+        "recall",
+        "roc auc",
+        "threshold"
+      ],
+      "doc_ids": [
+        "calibration",
+        "class-imbalance",
+        "precision-recall",
+        "rag-evaluation",
+        "roc-auc"
+      ],
+      "chunk_ids": [
+        "calibration#c0",
+        "class-imbalance#c0",
+        "precision-recall#c0",
+        "precision-recall#c1",
+        "rag-evaluation#c0",
+        "roc-auc#c0",
+        "roc-auc#c1"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+          "citation": "class-imbalance#c0",
+          "doc_id": "class-imbalance",
+          "entities": [
+            "confusion matrix",
+            "pr auc",
+            "precision",
+            "recall",
+            "roc auc",
+            "threshold"
+          ]
+        },
+        {
+          "sentence": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+          "citation": "precision-recall#c1",
+          "doc_id": "precision-recall",
+          "entities": [
+            "accuracy",
+            "precision",
+            "recall",
+            "threshold"
+          ]
+        },
+        {
+          "sentence": "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case.",
+          "citation": "roc-auc#c0",
+          "doc_id": "roc-auc",
+          "entities": [
+            "roc auc",
+            "threshold"
+          ]
+        }
+      ],
+      "summary": "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix. [class-imbalance#c0] Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone. [precision-recall#c1] ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case. [roc-auc#c0]"
+    },
+    {
+      "community_id": 4,
+      "label": "noise",
+      "top_entities": [
+        "generalisation",
+        "variance",
+        "noise",
+        "overfitting",
+        "bias"
+      ],
+      "entities": [
+        "bias",
+        "generalisation",
+        "noise",
+        "overfitting",
+        "variance"
+      ],
+      "doc_ids": [
+        "bias-variance",
+        "cross-validation",
+        "overfitting"
+      ],
+      "chunk_ids": [
+        "bias-variance#c0",
+        "bias-variance#c1",
+        "cross-validation#c0",
+        "overfitting#c0"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+          "citation": "bias-variance#c0",
+          "doc_id": "bias-variance",
+          "entities": [
+            "generalisation",
+            "noise",
+            "overfitting",
+            "variance"
+          ]
+        },
+        {
+          "sentence": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data.",
+          "citation": "overfitting#c0",
+          "doc_id": "overfitting",
+          "entities": [
+            "generalisation",
+            "noise",
+            "overfitting"
+          ]
+        },
+        {
+          "sentence": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+          "citation": "bias-variance#c1",
+          "doc_id": "bias-variance",
+          "entities": [
+            "bias",
+            "variance"
+          ]
+        }
+      ],
+      "summary": "Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly. [bias-variance#c0] Overfitting means the model learns noise or accidental patterns that do not repeat in new data. [overfitting#c0] In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance. [bias-variance#c1]"
+    },
+    {
+      "community_id": 5,
+      "label": "feature scaling",
+      "top_entities": [
+        "feature scaling",
+        "distance models",
+        "gradient models",
+        "tree models"
+      ],
+      "entities": [
+        "distance models",
+        "feature scaling",
+        "gradient models",
+        "tree models"
+      ],
+      "doc_ids": [
+        "feature-scaling"
+      ],
+      "chunk_ids": [
+        "feature-scaling#c0",
+        "feature-scaling#c1"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "Feature scaling matters for distance-based and gradient-based models because a large-unit feature can dominate distance or updates.",
+          "citation": "feature-scaling#c0",
+          "doc_id": "feature-scaling",
+          "entities": [
+            "distance models",
+            "feature scaling",
+            "gradient models"
+          ]
+        }
+      ],
+      "summary": "Feature scaling matters for distance-based and gradient-based models because a large-unit feature can dominate distance or updates. [feature-scaling#c0]"
+    },
+    {
+      "community_id": 6,
+      "label": "probabilities",
+      "top_entities": [
+        "probabilities",
+        "calibration"
+      ],
+      "entities": [
+        "calibration",
+        "probabilities"
+      ],
+      "doc_ids": [
+        "calibration",
+        "roc-auc"
+      ],
+      "chunk_ids": [
+        "calibration#c0",
+        "roc-auc#c0"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases.",
+          "citation": "calibration#c0",
+          "doc_id": "calibration",
+          "entities": [
+            "calibration",
+            "probabilities"
+          ]
+        },
+        {
+          "sentence": "AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare.",
+          "citation": "roc-auc#c0",
+          "doc_id": "roc-auc",
+          "entities": [
+            "calibration",
+            "probabilities"
+          ]
+        }
+      ],
+      "summary": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. [calibration#c0] AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare. [roc-auc#c0]"
+    },
+    {
+      "community_id": 7,
+      "label": "production",
+      "top_entities": [
+        "model drift",
+        "production"
+      ],
+      "entities": [
+        "model drift",
+        "production"
+      ],
+      "doc_ids": [
+        "cross-validation",
+        "model-drift"
+      ],
+      "chunk_ids": [
+        "cross-validation#c0",
+        "model-drift#c0"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment.",
+          "citation": "model-drift#c0",
+          "doc_id": "model-drift",
+          "entities": [
+            "model drift",
+            "production"
+          ]
+        },
+        {
+          "sentence": "The split design should imitate production.",
+          "citation": "cross-validation#c0",
+          "doc_id": "cross-validation",
+          "entities": [
+            "production"
+          ]
+        }
+      ],
+      "summary": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. [model-drift#c0] The split design should imitate production. [cross-validation#c0]"
+    },
+    {
+      "community_id": 8,
+      "label": "vectors",
+      "top_entities": [
+        "embeddings",
+        "vectors"
+      ],
+      "entities": [
+        "embeddings",
+        "vectors"
+      ],
+      "doc_ids": [
+        "embeddings"
+      ],
+      "chunk_ids": [
+        "embeddings#c0",
+        "embeddings#c1"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically.",
+          "citation": "embeddings#c0",
+          "doc_id": "embeddings",
+          "entities": [
+            "embeddings",
+            "vectors"
+          ]
+        },
+        {
+          "sentence": "Embedding quality must be tested on the target questions because a model that works for web text may fail on domain abbreviations.",
+          "citation": "embeddings#c1",
+          "doc_id": "embeddings",
+          "entities": [
+            "embeddings"
+          ]
+        }
+      ],
+      "summary": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically. [embeddings#c0] Embedding quality must be tested on the target questions because a model that works for web text may fail on domain abbreviations. [embeddings#c1]"
+    },
+    {
+      "community_id": 9,
+      "label": "monitoring",
+      "top_entities": [
+        "monitoring"
+      ],
+      "entities": [
+        "monitoring"
+      ],
+      "doc_ids": [
+        "model-drift"
+      ],
+      "chunk_ids": [
+        "model-drift#c0"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "Monitor input distributions, prediction distributions, delayed labels, and business outcomes.",
+          "citation": "model-drift#c0",
+          "doc_id": "model-drift",
+          "entities": [
+            "monitoring"
+          ]
+        }
+      ],
+      "summary": "Monitor input distributions, prediction distributions, delayed labels, and business outcomes. [model-drift#c0]"
+    },
+    {
+      "community_id": 10,
+      "label": "retraining",
+      "top_entities": [
+        "retraining"
+      ],
+      "entities": [
+        "retraining"
+      ],
+      "doc_ids": [
+        "model-drift"
+      ],
+      "chunk_ids": [
+        "model-drift#c0"
+      ],
+      "summary_sentences": [
+        {
+          "sentence": "A retraining trigger should be based on measured degradation, not only on a calendar.",
+          "citation": "model-drift#c0",
+          "doc_id": "model-drift",
+          "entities": [
+            "retraining"
+          ]
+        }
+      ],
+      "summary": "A retraining trigger should be based on measured degradation, not only on a calendar. [model-drift#c0]"
+    }
+  ]
+}

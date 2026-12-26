@@ -1,0 +1,1030 @@
+[
+  {
+    "question": "How do bias, variance, overfitting and regularisation connect?",
+    "retrieved": [
+      {
+        "chunk_id": "bias-variance#c1",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+        "score": 1.1592,
+        "tfidf_score": 0.4392,
+        "matched_entities": [
+          "bias",
+          "variance"
+        ],
+        "neighbour_entities": [
+          "validation"
+        ],
+        "community_ids": [
+          1,
+          4
+        ]
+      },
+      {
+        "chunk_id": "overfitting#c0",
+        "doc_id": "overfitting",
+        "title": "Overfitting controls",
+        "text": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data. Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. Adding model capacity without better validation usually makes the problem worse.",
+        "score": 1.0022,
+        "tfidf_score": 0.2022,
+        "matched_entities": [
+          "overfitting",
+          "regularisation"
+        ],
+        "neighbour_entities": [
+          "early stopping",
+          "feature selection",
+          "generalisation",
+          "model capacity",
+          "noise",
+          "representative data",
+          "validation"
+        ],
+        "community_ids": [
+          1,
+          4
+        ]
+      },
+      {
+        "chunk_id": "regularisation#c0",
+        "doc_id": "regularisation",
+        "title": "Regularisation",
+        "text": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail. L1 can shrink some coefficients exactly to zero, which helps feature selection. L2 shrinks coefficients smoothly and often stabilises correlated features. Tune the penalty strength with validation.",
+        "score": 0.5682,
+        "tfidf_score": 0.1082,
+        "matched_entities": [
+          "regularisation"
+        ],
+        "neighbour_entities": [
+          "coefficients",
+          "feature selection",
+          "l1 penalty",
+          "model capacity",
+          "validation"
+        ],
+        "community_ids": [
+          1
+        ]
+      }
+    ],
+    "graph_trace": {
+      "route": "global",
+      "matched_entities": [
+        "bias",
+        "variance",
+        "overfitting",
+        "regularisation"
+      ],
+      "neighbour_entities": [
+        "calibration",
+        "coefficients",
+        "cross-validation",
+        "data leakage",
+        "early stopping",
+        "feature selection",
+        "generalisation",
+        "imputers",
+        "l1 penalty",
+        "model capacity",
+        "noise",
+        "probabilities",
+        "representative data",
+        "scalers",
+        "target encoders",
+        "validation"
+      ],
+      "traversed_edges": [
+        {
+          "hop": 1,
+          "source": "bias",
+          "target": "generalisation",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "bias",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c1"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "bias",
+          "target": "variance",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c1"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "overfitting",
+          "target": "generalisation",
+          "weight": 2,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c0",
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "overfitting",
+          "target": "noise",
+          "weight": 2,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c0",
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "overfitting",
+          "target": "variance",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "regularisation",
+          "target": "early stopping",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "regularisation",
+          "target": "feature selection",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "regularisation",
+          "target": "model capacity",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "regularisation#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "regularisation",
+          "target": "representative data",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "regularisation",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "variance",
+          "target": "generalisation",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "variance",
+          "target": "noise",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "variance",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c1"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "early stopping",
+          "target": "feature selection",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "early stopping",
+          "target": "representative data",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "early stopping",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "feature selection",
+          "target": "coefficients",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "regularisation#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "feature selection",
+          "target": "cross-validation",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "data-leakage#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "feature selection",
+          "target": "imputers",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "data-leakage#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "feature selection",
+          "target": "l1 penalty",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "regularisation#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "feature selection",
+          "target": "representative data",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "feature selection",
+          "target": "scalers",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "data-leakage#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "feature selection",
+          "target": "target encoders",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "data-leakage#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "feature selection",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "generalisation",
+          "target": "cross-validation",
+          "weight": 1,
+          "relation_types": [
+            "measures_or_estimates"
+          ],
+          "chunk_ids": [
+            "cross-validation#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "generalisation",
+          "target": "noise",
+          "weight": 2,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "bias-variance#c0",
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "generalisation",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "measures_or_estimates"
+          ],
+          "chunk_ids": [
+            "cross-validation#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "model capacity",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "risk_or_protection"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "representative data",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "controls_or_supports"
+          ],
+          "chunk_ids": [
+            "overfitting#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "validation",
+          "target": "calibration",
+          "weight": 1,
+          "relation_types": [
+            "decision_tradeoff"
+          ],
+          "chunk_ids": [
+            "calibration#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "validation",
+          "target": "cross-validation",
+          "weight": 1,
+          "relation_types": [
+            "measures_or_estimates"
+          ],
+          "chunk_ids": [
+            "cross-validation#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "validation",
+          "target": "data leakage",
+          "weight": 1,
+          "relation_types": [
+            "risk_or_protection"
+          ],
+          "chunk_ids": [
+            "data-leakage#c1"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "validation",
+          "target": "probabilities",
+          "weight": 1,
+          "relation_types": [
+            "decision_tradeoff"
+          ],
+          "chunk_ids": [
+            "calibration#c0"
+          ]
+        },
+        {
+          "hop": 2,
+          "source": "validation",
+          "target": "scalers",
+          "weight": 1,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "feature-scaling#c1"
+          ]
+        }
+      ],
+      "communities_used": [
+        {
+          "community_id": 4,
+          "label": "noise",
+          "top_entities": [
+            "generalisation",
+            "variance",
+            "noise",
+            "overfitting",
+            "bias"
+          ],
+          "community_score": 10.25
+        },
+        {
+          "community_id": 1,
+          "label": "feature selection",
+          "top_entities": [
+            "validation",
+            "feature selection",
+            "regularisation",
+            "early stopping",
+            "representative data",
+            "coefficients",
+            "l1 penalty",
+            "model capacity"
+          ],
+          "community_score": 4.7
+        },
+        {
+          "community_id": 0,
+          "label": "data leakage",
+          "top_entities": [
+            "cross-validation",
+            "class imbalance",
+            "data leakage",
+            "grouped folds",
+            "scalers",
+            "stratified folds",
+            "time-based splits",
+            "imputers"
+          ],
+          "community_score": 0.45
+        }
+      ],
+      "hops": 2,
+      "evidence_verdicts": [
+        {
+          "chunk_id": "bias-variance#c1",
+          "verdict": "Correct",
+          "confidence": 0.5592
+        },
+        {
+          "chunk_id": "overfitting#c0",
+          "verdict": "Correct",
+          "confidence": 0.3222
+        },
+        {
+          "chunk_id": "regularisation#c0",
+          "verdict": "Correct",
+          "confidence": 0.6882
+        }
+      ]
+    },
+    "route": "global",
+    "matched_entities": [
+      "bias",
+      "variance",
+      "overfitting",
+      "regularisation"
+    ],
+    "query_variants": [
+      "How do bias, variance, overfitting and regularisation connect?",
+      "How do bias, variance, overfitting and regularisation connect? bias variance overfitting regularisation bias high-bias underfits underfitting too simple variance high-variance too flexible overfitting memorise memorising memorizing regularisation regularization penalises complexity penalise complexity calibration coefficients cross-validation data leakage early stopping feature selection generalisation imputers l1 penalty model capacity noise probabilities representative data scalers target encoders validation"
+    ],
+    "answer": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance. [bias-variance#c1] Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. [overfitting#c0] Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail. [regularisation#c0]",
+    "refused": false,
+    "citations": [
+      "bias-variance#c1",
+      "overfitting#c0",
+      "regularisation#c0"
+    ],
+    "partial": false,
+    "term_coverage": 1.0
+  },
+  {
+    "question": "Across the corpus, what are the main themes connecting model quality, evaluation and deployment?",
+    "retrieved": [
+      {
+        "chunk_id": "model-drift#c0",
+        "doc_id": "model-drift",
+        "title": "Model drift",
+        "text": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. Monitor input distributions, prediction distributions, delayed labels, and business outcomes. A retraining trigger should be based on measured degradation, not only on a calendar.",
+        "score": 0.5049,
+        "tfidf_score": 0.1649,
+        "matched_entities": [
+          "production"
+        ],
+        "neighbour_entities": [
+          "model drift"
+        ],
+        "community_ids": [
+          7,
+          9,
+          10
+        ]
+      },
+      {
+        "chunk_id": "cross-validation#c0",
+        "doc_id": "cross-validation",
+        "title": "Cross-validation",
+        "text": "Cross-validation estimates generalisation by repeatedly training on some folds and evaluating on held-out folds. Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training. The split design should imitate production.",
+        "score": 0.34,
+        "tfidf_score": 0.0,
+        "matched_entities": [
+          "production"
+        ],
+        "neighbour_entities": [],
+        "community_ids": [
+          0,
+          1,
+          4,
+          7
+        ]
+      },
+      {
+        "chunk_id": "roc-auc#c0",
+        "doc_id": "roc-auc",
+        "title": "ROC AUC",
+        "text": "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case. AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare.",
+        "score": 0.2212,
+        "tfidf_score": 0.1812,
+        "matched_entities": [],
+        "neighbour_entities": [],
+        "community_ids": [
+          3,
+          6
+        ]
+      }
+    ],
+    "graph_trace": {
+      "route": "global",
+      "matched_entities": [
+        "production"
+      ],
+      "neighbour_entities": [
+        "model drift"
+      ],
+      "traversed_edges": [
+        {
+          "hop": 1,
+          "source": "production",
+          "target": "model drift",
+          "weight": 1,
+          "relation_types": [
+            "affects_or_depends_on"
+          ],
+          "chunk_ids": [
+            "model-drift#c0"
+          ]
+        }
+      ],
+      "communities_used": [
+        {
+          "community_id": 3,
+          "label": "recall",
+          "top_entities": [
+            "recall",
+            "roc auc",
+            "threshold",
+            "precision",
+            "confusion matrix",
+            "pr auc",
+            "accuracy"
+          ],
+          "community_score": 2.68
+        },
+        {
+          "community_id": 0,
+          "label": "data leakage",
+          "top_entities": [
+            "cross-validation",
+            "class imbalance",
+            "data leakage",
+            "grouped folds",
+            "scalers",
+            "stratified folds",
+            "time-based splits",
+            "imputers"
+          ],
+          "community_score": 2.47
+        },
+        {
+          "community_id": 2,
+          "label": "passages",
+          "top_entities": [
+            "passages",
+            "retrieval",
+            "generator",
+            "hit rate",
+            "recall at k",
+            "chunking",
+            "citations",
+            "rag"
+          ],
+          "community_score": 2.2
+        }
+      ],
+      "hops": 2,
+      "evidence_verdicts": [
+        {
+          "chunk_id": "model-drift#c0",
+          "verdict": "Ambiguous",
+          "confidence": 0.5449
+        },
+        {
+          "chunk_id": "cross-validation#c0",
+          "verdict": "Ambiguous",
+          "confidence": 0.29
+        },
+        {
+          "chunk_id": "roc-auc#c0",
+          "verdict": "Incorrect",
+          "confidence": 0.2012
+        }
+      ]
+    },
+    "route": "global",
+    "matched_entities": [
+      "production"
+    ],
+    "query_variants": [
+      "Across the corpus, what are the main themes connecting model quality, evaluation and deployment?",
+      "Across the corpus, what are the main themes connecting model quality, evaluation and deployment? production production deployment after launch launch model drift"
+    ],
+    "answer": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. [model-drift#c0] The split design should imitate production. [cross-validation#c0] Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix. [class-imbalance#c0]",
+    "refused": false,
+    "citations": [
+      "class-imbalance#c0",
+      "cross-validation#c0",
+      "model-drift#c0"
+    ],
+    "partial": false,
+    "term_coverage": 0.4444
+  },
+  {
+    "question": "What does probability calibration mean?",
+    "retrieved": [
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 1.1163,
+        "tfidf_score": 0.3963,
+        "matched_entities": [
+          "calibration",
+          "probabilities"
+        ],
+        "neighbour_entities": [
+          "roc auc",
+          "validation"
+        ],
+        "community_ids": [
+          1,
+          3,
+          6
+        ]
+      },
+      {
+        "chunk_id": "roc-auc#c0",
+        "doc_id": "roc-auc",
+        "title": "ROC AUC",
+        "text": "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case. AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare.",
+        "score": 0.8254,
+        "tfidf_score": 0.1054,
+        "matched_entities": [
+          "calibration",
+          "probabilities"
+        ],
+        "neighbour_entities": [
+          "roc auc",
+          "threshold"
+        ],
+        "community_ids": [
+          3,
+          6
+        ]
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 0.08,
+        "tfidf_score": 0.0,
+        "matched_entities": [],
+        "neighbour_entities": [
+          "roc auc",
+          "threshold"
+        ],
+        "community_ids": [
+          0,
+          3
+        ]
+      }
+    ],
+    "graph_trace": {
+      "route": "local",
+      "matched_entities": [
+        "calibration",
+        "probabilities"
+      ],
+      "neighbour_entities": [
+        "roc auc",
+        "threshold",
+        "validation"
+      ],
+      "traversed_edges": [
+        {
+          "hop": 1,
+          "source": "calibration",
+          "target": "probabilities",
+          "weight": 3,
+          "relation_types": [
+            "co_occurs_with",
+            "decision_tradeoff"
+          ],
+          "chunk_ids": [
+            "calibration#c0",
+            "roc-auc#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "calibration",
+          "target": "roc auc",
+          "weight": 2,
+          "relation_types": [
+            "co_occurs_with"
+          ],
+          "chunk_ids": [
+            "calibration#c0",
+            "roc-auc#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "calibration",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "decision_tradeoff"
+          ],
+          "chunk_ids": [
+            "calibration#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "probabilities",
+          "target": "roc auc",
+          "weight": 2,
+          "relation_types": [
+            "co_occurs_with",
+            "measures_or_estimates"
+          ],
+          "chunk_ids": [
+            "roc-auc#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "probabilities",
+          "target": "threshold",
+          "weight": 1,
+          "relation_types": [
+            "measures_or_estimates"
+          ],
+          "chunk_ids": [
+            "roc-auc#c0"
+          ]
+        },
+        {
+          "hop": 1,
+          "source": "probabilities",
+          "target": "validation",
+          "weight": 1,
+          "relation_types": [
+            "decision_tradeoff"
+          ],
+          "chunk_ids": [
+            "calibration#c0"
+          ]
+        }
+      ],
+      "communities_used": [
+        {
+          "community_id": 6,
+          "label": "probabilities",
+          "top_entities": [
+            "probabilities",
+            "calibration"
+          ],
+          "community_score": 6.35
+        }
+      ],
+      "hops": 1,
+      "evidence_verdicts": [
+        {
+          "chunk_id": "calibration#c0",
+          "verdict": "Correct",
+          "confidence": 0.4963
+        },
+        {
+          "chunk_id": "roc-auc#c0",
+          "verdict": "Correct",
+          "confidence": 0.9254
+        },
+        {
+          "chunk_id": "class-imbalance#c0",
+          "verdict": "Incorrect",
+          "confidence": 0.09
+        }
+      ]
+    },
+    "route": "local",
+    "matched_entities": [
+      "calibration",
+      "probabilities"
+    ],
+    "query_variants": [
+      "What does probability calibration mean?",
+      "What does probability calibration mean? calibration probabilities calibration calibrated reliability plots reliability probability is lying trust the probability probabilities probability eighty percent roc auc threshold validation"
+    ],
+    "answer": "Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions. [calibration#c0] AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare. [roc-auc#c0]",
+    "refused": false,
+    "citations": [
+      "calibration#c0",
+      "roc-auc#c0"
+    ],
+    "partial": false,
+    "term_coverage": 0.6667
+  },
+  {
+    "question": "What is the capital of France?",
+    "retrieved": [
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0.0,
+        "tfidf_score": 0.0,
+        "matched_entities": [],
+        "neighbour_entities": [],
+        "community_ids": [
+          4
+        ]
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0.0,
+        "tfidf_score": 0.0,
+        "matched_entities": [],
+        "neighbour_entities": [],
+        "community_ids": [
+          1,
+          3,
+          6
+        ]
+      },
+      {
+        "chunk_id": "chunking#c0",
+        "doc_id": "chunking",
+        "title": "Chunking for retrieval",
+        "text": "Chunking splits documents into retrievable passages. Chunks that are too large dilute the matching signal and waste context, while chunks that are too small can lose the sentence that explains a term.",
+        "score": 0.0,
+        "tfidf_score": 0.0,
+        "matched_entities": [],
+        "neighbour_entities": [],
+        "community_ids": [
+          2
+        ]
+      }
+    ],
+    "graph_trace": {
+      "route": "local",
+      "matched_entities": [],
+      "neighbour_entities": [],
+      "traversed_edges": [],
+      "communities_used": [],
+      "hops": 2
+    },
+    "route": "local",
+    "matched_entities": [],
+    "query_variants": [
+      "What is the capital of France?",
+      "What is the capital of France?"
+    ],
+    "answer": "I do not have enough evidence in the knowledge base to answer that. Try asking about the ML interview topics covered in the corpus.",
+    "refused": true,
+    "citations": [],
+    "partial": false,
+    "term_coverage": 0.0
+  }
+]
