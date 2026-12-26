@@ -1,0 +1,782 @@
+[
+  {
+    "question": "The generator sounds fluent but its answer is unsupported. How is the search step measured, and what must each passage preserve so it can be inspected?",
+    "retrieved": [
+      {
+        "chunk_id": "rag-basics#c1",
+        "doc_id": "rag-basics",
+        "title": "RAG basics",
+        "text": "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer.",
+        "score": 0.3587
+      },
+      {
+        "chunk_id": "chunking#c1",
+        "doc_id": "chunking",
+        "title": "Chunking for retrieval",
+        "text": "Preserve document and chunk identifiers so every retrieved passage can be cited and inspected.",
+        "score": 0.3145
+      },
+      {
+        "chunk_id": "embeddings#c0",
+        "doc_id": "embeddings",
+        "title": "Embeddings",
+        "text": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically. Similar meaning should produce nearby vectors, which enables semantic search.",
+        "score": 0.1411
+      },
+      {
+        "chunk_id": "rag-basics#c0",
+        "doc_id": "rag-basics",
+        "title": "RAG basics",
+        "text": "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence. The retrieval step grounds the answer and makes citations possible.",
+        "score": 0.1805
+      },
+      {
+        "chunk_id": "rag-evaluation#c0",
+        "doc_id": "rag-evaluation",
+        "title": "Evaluating RAG",
+        "text": "Evaluate retrieval separately from generation. Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found.",
+        "score": 0.1211
+      },
+      {
+        "chunk_id": "class-imbalance#c1",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "Resampling or class weights can help training, but the test set should keep a realistic class distribution.",
+        "score": 0.11
+      }
+    ],
+    "query_variants": [
+      "The generator sounds fluent but its answer is unsupported. How is the search step measured, and what must each passage preserve so it can be inspected?",
+      "retrieval retrieval retrieved retrieves search part measure retrieval test the search answer but can each fluent generator inspected its measured must passage preserve search so sounds step unsupported"
+    ],
+    "hop_trace": {
+      "method": "fixed retrieve -> bridge -> retrieve chain; no planner, no tool choice, no prebuilt graph",
+      "hops": [
+        {
+          "hop": 1,
+          "query": "The generator sounds fluent but its answer is unsupported. How is the search step measured, and what must each passage preserve so it can be inspected?",
+          "bridge_used": null,
+          "retrieved": [
+            {
+              "chunk_id": "rag-basics#c1",
+              "doc_id": "rag-basics",
+              "verdict": "Correct",
+              "confidence": 0.4387,
+              "overlap_terms": [
+                "answer",
+                "but",
+                "can",
+                "fluent",
+                "generator",
+                "unsupported"
+              ]
+            },
+            {
+              "chunk_id": "chunking#c1",
+              "doc_id": "chunking",
+              "verdict": "Correct",
+              "confidence": 0.3945,
+              "overlap_terms": [
+                "can",
+                "inspected",
+                "passage",
+                "preserve",
+                "so"
+              ]
+            },
+            {
+              "chunk_id": "rag-basics#c0",
+              "doc_id": "rag-basics",
+              "verdict": "Ambiguous",
+              "confidence": 0.2305,
+              "overlap_terms": [
+                "answer",
+                "generator",
+                "step"
+              ]
+            }
+          ],
+          "coverage_after_hop": {
+            "clause_coverages": [
+              1.0,
+              0.3333,
+              0.7143
+            ],
+            "question_entities": [
+              "generator",
+              "passages",
+              "unsupported answers"
+            ],
+            "covered_entities": [
+              "generator",
+              "passages",
+              "unsupported answers"
+            ],
+            "entity_coverage": 1.0,
+            "goal_coverage": 0.7333,
+            "complete": false
+          },
+          "bridge_candidates": [
+            {
+              "entity": "retrieval",
+              "aliases": [
+                "retrieval",
+                "retrieved",
+                "retrieves",
+                "search part",
+                "measure retrieval",
+                "test the search"
+              ],
+              "source_chunk_id": "rag-basics#c1",
+              "source_doc_id": "rag-basics",
+              "bridge_fact": "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer.",
+              "leads_to_docs": [
+                "rag-evaluation"
+              ],
+              "score": 0.7487
+            },
+            {
+              "entity": "citations",
+              "aliases": [
+                "citation",
+                "citations",
+                "cited"
+              ],
+              "source_chunk_id": "chunking#c1",
+              "source_doc_id": "chunking",
+              "bridge_fact": "Preserve document and chunk identifiers so every retrieved passage can be cited and inspected.",
+              "leads_to_docs": [
+                "rag-evaluation"
+              ],
+              "score": 0.6545
+            },
+            {
+              "entity": "rag",
+              "aliases": [
+                "retrieval-augmented generation",
+                "rag",
+                "chatbot"
+              ],
+              "source_chunk_id": "rag-basics#c0",
+              "source_doc_id": "rag-basics",
+              "bridge_fact": "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence.",
+              "leads_to_docs": [
+                "rag-evaluation"
+              ],
+              "score": 0.6205
+            }
+          ],
+          "decision": "[Hop] bridge 'retrieval' from rag-basics#c1 -> ['rag-evaluation']"
+        },
+        {
+          "hop": 2,
+          "query": "retrieval retrieval retrieved retrieves search part measure retrieval test the search answer but can each fluent generator inspected its measured must passage preserve search so sounds step unsupported",
+          "bridge_used": {
+            "entity": "retrieval",
+            "aliases": [
+              "retrieval",
+              "retrieved",
+              "retrieves",
+              "search part",
+              "measure retrieval",
+              "test the search"
+            ],
+            "source_chunk_id": "rag-basics#c1",
+            "source_doc_id": "rag-basics",
+            "bridge_fact": "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer.",
+            "leads_to_docs": [
+              "rag-evaluation"
+            ],
+            "score": 0.7487
+          },
+          "retrieved": [
+            {
+              "chunk_id": "embeddings#c0",
+              "doc_id": "embeddings",
+              "verdict": "Ambiguous",
+              "confidence": 0.2311,
+              "overlap_terms": [
+                "can",
+                "search",
+                "so"
+              ]
+            },
+            {
+              "chunk_id": "rag-evaluation#c0",
+              "doc_id": "rag-evaluation",
+              "verdict": "Ambiguous",
+              "confidence": 0.2111,
+              "overlap_terms": [
+                "passage",
+                "retrieval",
+                "retrieved"
+              ]
+            },
+            {
+              "chunk_id": "class-imbalance#c1",
+              "doc_id": "class-imbalance",
+              "verdict": "Ambiguous",
+              "confidence": 0.2,
+              "overlap_terms": [
+                "but",
+                "can",
+                "test"
+              ]
+            }
+          ],
+          "coverage_after_hop": {
+            "clause_coverages": [
+              1.0,
+              0.6667,
+              0.7143
+            ],
+            "question_entities": [
+              "generator",
+              "passages",
+              "unsupported answers"
+            ],
+            "covered_entities": [
+              "generator",
+              "passages",
+              "unsupported answers"
+            ],
+            "entity_coverage": 1.0,
+            "goal_coverage": 0.8,
+            "complete": true
+          },
+          "decision": "[Complete] coverage reached"
+        }
+      ],
+      "max_hops": 3,
+      "hops_used": 2,
+      "bridges_used": [
+        {
+          "entity": "retrieval",
+          "aliases": [
+            "retrieval",
+            "retrieved",
+            "retrieves",
+            "search part",
+            "measure retrieval",
+            "test the search"
+          ],
+          "source_chunk_id": "rag-basics#c1",
+          "source_doc_id": "rag-basics",
+          "bridge_fact": "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer.",
+          "leads_to_docs": [
+            "rag-evaluation"
+          ],
+          "score": 0.7487
+        }
+      ],
+      "visited_chunks": [
+        "chunking#c1",
+        "class-imbalance#c1",
+        "embeddings#c0",
+        "rag-basics#c0",
+        "rag-basics#c1",
+        "rag-evaluation#c0"
+      ],
+      "stop_reason": "chain_complete",
+      "chain_complete": true,
+      "synthesis": {
+        "decision": "[Answer]",
+        "sentences_per_hop": {
+          "1": 2,
+          "2": 2
+        },
+        "stop_reason": "chain_complete"
+      }
+    },
+    "hops_used": 2,
+    "bridges": [
+      "retrieval"
+    ],
+    "chain_complete": true,
+    "stop_reason": "chain_complete",
+    "answer": "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer. [rag-basics#c1] Preserve document and chunk identifiers so every retrieved passage can be cited and inspected. [chunking#c1] Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found. [rag-evaluation#c0] Evaluate retrieval separately from generation. [rag-evaluation#c0]",
+    "refused": false,
+    "citations": [
+      "chunking#c1",
+      "rag-basics#c1",
+      "rag-evaluation#c0"
+    ],
+    "partial": false
+  },
+  {
+    "question": "My model memorises noise. What control should I use, and which variant of that control sets some weights to exactly zero?",
+    "retrieved": [
+      {
+        "chunk_id": "regularisation#c0",
+        "doc_id": "regularisation",
+        "title": "Regularisation",
+        "text": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail. L1 can shrink some coefficients exactly to zero, which helps feature selection. L2 shrinks coefficients smoothly and often stabilises correlated features. Tune the penalty strength with validation.",
+        "score": 0.2542
+      },
+      {
+        "chunk_id": "overfitting#c0",
+        "doc_id": "overfitting",
+        "title": "Overfitting controls",
+        "text": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data. Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. Adding model capacity without better validation usually makes the problem worse.",
+        "score": 0.1428
+      },
+      {
+        "chunk_id": "cross-validation#c0",
+        "doc_id": "cross-validation",
+        "title": "Cross-validation",
+        "text": "Cross-validation estimates generalisation by repeatedly training on some folds and evaluating on held-out folds. Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training. The split design should imitate production.",
+        "score": 0.0746
+      },
+      {
+        "chunk_id": "overfitting#c0",
+        "doc_id": "overfitting",
+        "title": "Overfitting controls",
+        "text": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data. Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. Adding model capacity without better validation usually makes the problem worse.",
+        "score": 0.11
+      },
+      {
+        "chunk_id": "class-imbalance#c1",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "Resampling or class weights can help training, but the test set should keep a realistic class distribution.",
+        "score": 0.0755
+      },
+      {
+        "chunk_id": "class-imbalance#c1",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "Resampling or class weights can help training, but the test set should keep a realistic class distribution.",
+        "score": 0.104
+      }
+    ],
+    "query_variants": [
+      "My model memorises noise. What control should I use, and which variant of that control sets some weights to exactly zero?",
+      "regularisation regularisation regularization penalises complexity penalise complexity control exactly memorises model my noise sets some that use variant weights which zero"
+    ],
+    "hop_trace": {
+      "method": "fixed retrieve -> bridge -> retrieve chain; no planner, no tool choice, no prebuilt graph",
+      "hops": [
+        {
+          "hop": 1,
+          "query": "My model memorises noise. What control should I use, and which variant of that control sets some weights to exactly zero?",
+          "bridge_used": null,
+          "retrieved": [
+            {
+              "chunk_id": "regularisation#c0",
+              "doc_id": "regularisation",
+              "verdict": "Ambiguous",
+              "confidence": 0.2942,
+              "overlap_terms": [
+                "exactly",
+                "model",
+                "some",
+                "which",
+                "zero"
+              ]
+            },
+            {
+              "chunk_id": "overfitting#c0",
+              "doc_id": "overfitting",
+              "verdict": "Incorrect",
+              "confidence": 0.12,
+              "overlap_terms": [
+                "model",
+                "noise",
+                "that"
+              ]
+            },
+            {
+              "chunk_id": "class-imbalance#c1",
+              "doc_id": "class-imbalance",
+              "verdict": "Incorrect",
+              "confidence": 0.054,
+              "overlap_terms": [
+                "weights"
+              ]
+            }
+          ],
+          "coverage_after_hop": {
+            "clause_coverages": [
+              0.5,
+              0.6667
+            ],
+            "question_entities": [
+              "noise"
+            ],
+            "covered_entities": [],
+            "entity_coverage": 0.0,
+            "goal_coverage": 0.5556,
+            "complete": false
+          },
+          "bridge_candidates": [
+            {
+              "entity": "regularisation",
+              "aliases": [
+                "regularisation",
+                "regularization",
+                "penalises complexity",
+                "penalise complexity"
+              ],
+              "source_chunk_id": "regularisation#c0",
+              "source_doc_id": "regularisation",
+              "bridge_fact": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail.",
+              "leads_to_docs": [
+                "overfitting"
+              ],
+              "score": 0.6342
+            },
+            {
+              "entity": "feature selection",
+              "aliases": [
+                "feature selection",
+                "feature selectors"
+              ],
+              "source_chunk_id": "regularisation#c0",
+              "source_doc_id": "regularisation",
+              "bridge_fact": "L1 can shrink some coefficients exactly to zero, which helps feature selection.",
+              "leads_to_docs": [
+                "data-leakage",
+                "overfitting"
+              ],
+              "score": 0.6042
+            },
+            {
+              "entity": "validation",
+              "aliases": [
+                "validation",
+                "held-out",
+                "held out"
+              ],
+              "source_chunk_id": "regularisation#c0",
+              "source_doc_id": "regularisation",
+              "bridge_fact": "Tune the penalty strength with validation.",
+              "leads_to_docs": [
+                "bias-variance",
+                "calibration",
+                "cross-validation",
+                "data-leakage",
+                "feature-scaling",
+                "overfitting"
+              ],
+              "score": 0.5342
+            }
+          ],
+          "decision": "[Hop] bridge 'regularisation' from regularisation#c0 -> ['overfitting']"
+        },
+        {
+          "hop": 2,
+          "query": "regularisation regularisation regularization penalises complexity penalise complexity control exactly memorises model my noise sets some that use variant weights which zero",
+          "bridge_used": {
+            "entity": "regularisation",
+            "aliases": [
+              "regularisation",
+              "regularization",
+              "penalises complexity",
+              "penalise complexity"
+            ],
+            "source_chunk_id": "regularisation#c0",
+            "source_doc_id": "regularisation",
+            "bridge_fact": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail.",
+            "leads_to_docs": [
+              "overfitting"
+            ],
+            "score": 0.6342
+          },
+          "retrieved": [
+            {
+              "chunk_id": "overfitting#c0",
+              "doc_id": "overfitting",
+              "verdict": "Ambiguous",
+              "confidence": 0.2628,
+              "overlap_terms": [
+                "model",
+                "noise",
+                "regularisation",
+                "that"
+              ]
+            },
+            {
+              "chunk_id": "class-imbalance#c1",
+              "doc_id": "class-imbalance",
+              "verdict": "Incorrect",
+              "confidence": 0.1055,
+              "overlap_terms": [
+                "weights"
+              ]
+            },
+            {
+              "chunk_id": "cross-validation#c0",
+              "doc_id": "cross-validation",
+              "verdict": "Incorrect",
+              "confidence": 0.1346,
+              "overlap_terms": [
+                "some",
+                "use"
+              ]
+            }
+          ],
+          "coverage_after_hop": {
+            "clause_coverages": [
+              1.0,
+              0.8333
+            ],
+            "question_entities": [
+              "noise"
+            ],
+            "covered_entities": [
+              "noise"
+            ],
+            "entity_coverage": 1.0,
+            "goal_coverage": 0.7778,
+            "complete": true
+          },
+          "decision": "[Complete] coverage reached"
+        }
+      ],
+      "max_hops": 3,
+      "hops_used": 2,
+      "bridges_used": [
+        {
+          "entity": "regularisation",
+          "aliases": [
+            "regularisation",
+            "regularization",
+            "penalises complexity",
+            "penalise complexity"
+          ],
+          "source_chunk_id": "regularisation#c0",
+          "source_doc_id": "regularisation",
+          "bridge_fact": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail.",
+          "leads_to_docs": [
+            "overfitting"
+          ],
+          "score": 0.6342
+        }
+      ],
+      "visited_chunks": [
+        "overfitting#c0",
+        "regularisation#c0"
+      ],
+      "stop_reason": "chain_complete",
+      "chain_complete": true,
+      "synthesis": {
+        "decision": "[Answer]",
+        "sentences_per_hop": {
+          "1": 2,
+          "2": 2
+        },
+        "stop_reason": "chain_complete"
+      }
+    },
+    "hops_used": 2,
+    "bridges": [
+      "regularisation"
+    ],
+    "chain_complete": true,
+    "stop_reason": "chain_complete",
+    "answer": "L1 can shrink some coefficients exactly to zero, which helps feature selection. [regularisation#c0] Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail. [regularisation#c0] Overfitting means the model learns noise or accidental patterns that do not repeat in new data. [overfitting#c0] Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. [overfitting#c0]",
+    "refused": false,
+    "citations": [
+      "overfitting#c0",
+      "regularisation#c0"
+    ],
+    "partial": false
+  },
+  {
+    "question": "What does probability calibration mean?",
+    "retrieved": [
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0.3963
+      },
+      {
+        "chunk_id": "roc-auc#c0",
+        "doc_id": "roc-auc",
+        "title": "ROC AUC",
+        "text": "ROC AUC measures ranking quality across thresholds: it estimates the probability that a random positive case receives a higher score than a random negative case. AUC does not tell you whether predicted probabilities are calibrated, and it can look optimistic when positives are extremely rare.",
+        "score": 0.1054
+      },
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0.0
+      }
+    ],
+    "query_variants": [
+      "What does probability calibration mean?"
+    ],
+    "hop_trace": {
+      "method": "fixed retrieve -> bridge -> retrieve chain; no planner, no tool choice, no prebuilt graph",
+      "hops": [
+        {
+          "hop": 1,
+          "query": "What does probability calibration mean?",
+          "bridge_used": null,
+          "retrieved": [
+            {
+              "chunk_id": "calibration#c0",
+              "doc_id": "calibration",
+              "verdict": "Ambiguous",
+              "confidence": 0.4063,
+              "overlap_terms": [
+                "calibration"
+              ]
+            },
+            {
+              "chunk_id": "roc-auc#c0",
+              "doc_id": "roc-auc",
+              "verdict": "Incorrect",
+              "confidence": 0.1154,
+              "overlap_terms": [
+                "probability"
+              ]
+            },
+            {
+              "chunk_id": "bias-variance#c0",
+              "doc_id": "bias-variance",
+              "verdict": "Incorrect",
+              "confidence": -0.02,
+              "overlap_terms": []
+            }
+          ],
+          "coverage_after_hop": {
+            "clause_coverages": [
+              1.0
+            ],
+            "question_entities": [
+              "calibration",
+              "probabilities"
+            ],
+            "covered_entities": [
+              "calibration",
+              "probabilities"
+            ],
+            "entity_coverage": 1.0,
+            "goal_coverage": 1.0,
+            "complete": true
+          },
+          "decision": "[Complete] coverage reached"
+        }
+      ],
+      "max_hops": 3,
+      "hops_used": 1,
+      "bridges_used": [],
+      "visited_chunks": [
+        "calibration#c0"
+      ],
+      "stop_reason": "chain_complete",
+      "chain_complete": true,
+      "synthesis": {
+        "decision": "[Answer]",
+        "sentences_per_hop": {
+          "1": 2
+        },
+        "stop_reason": "chain_complete"
+      }
+    },
+    "hops_used": 1,
+    "bridges": [],
+    "chain_complete": true,
+    "stop_reason": "chain_complete",
+    "answer": "Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions. [calibration#c0] Ranking metrics such as AUC do not guarantee calibration. [calibration#c0]",
+    "refused": false,
+    "citations": [
+      "calibration#c0"
+    ],
+    "partial": false
+  },
+  {
+    "question": "What is the capital of France?",
+    "retrieved": [
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0
+      },
+      {
+        "chunk_id": "bias-variance#c1",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+        "score": 0
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0
+      }
+    ],
+    "query_variants": [
+      "What is the capital of France?"
+    ],
+    "hop_trace": {
+      "method": "fixed retrieve -> bridge -> retrieve chain; no planner, no tool choice, no prebuilt graph",
+      "hops": [
+        {
+          "hop": 1,
+          "query": "What is the capital of France?",
+          "bridge_used": null,
+          "retrieved": [
+            {
+              "chunk_id": "bias-variance#c0",
+              "doc_id": "bias-variance",
+              "verdict": "Incorrect",
+              "confidence": -0.04,
+              "overlap_terms": []
+            },
+            {
+              "chunk_id": "bias-variance#c1",
+              "doc_id": "bias-variance",
+              "verdict": "Incorrect",
+              "confidence": -0.04,
+              "overlap_terms": []
+            },
+            {
+              "chunk_id": "calibration#c0",
+              "doc_id": "calibration",
+              "verdict": "Incorrect",
+              "confidence": -0.04,
+              "overlap_terms": []
+            }
+          ],
+          "coverage_after_hop": {
+            "clause_coverages": [],
+            "question_entities": [],
+            "covered_entities": [],
+            "entity_coverage": 1.0,
+            "goal_coverage": 1.0,
+            "complete": false
+          },
+          "decision": "[Refuse] no usable evidence"
+        }
+      ],
+      "max_hops": 3,
+      "hops_used": 1,
+      "bridges_used": [],
+      "visited_chunks": [],
+      "stop_reason": "chain_broken_no_evidence",
+      "chain_complete": false,
+      "synthesis": {
+        "decision": "[Refuse]",
+        "reason": "chain broke: no usable evidence at hop 1"
+      }
+    },
+    "hops_used": 1,
+    "bridges": [],
+    "chain_complete": false,
+    "stop_reason": "chain_broken_no_evidence",
+    "answer": "I do not have enough evidence in the knowledge base to answer that. Try asking about the ML interview topics covered in the corpus.",
+    "refused": true,
+    "citations": [],
+    "partial": false
+  }
+]
