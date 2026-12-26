@@ -1,0 +1,1038 @@
+[
+  {
+    "question": "L1 coefficients exactly zero: which penalty does that?",
+    "retrieved": [
+      {
+        "chunk_id": "regularisation#c0",
+        "doc_id": "regularisation",
+        "title": "Regularisation",
+        "text": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail. L1 can shrink some coefficients exactly to zero, which helps feature selection. L2 shrinks coefficients smoothly and often stabilises correlated features. Tune the penalty strength with validation.",
+        "score": 0.4449
+      },
+      {
+        "chunk_id": "embeddings#c0",
+        "doc_id": "embeddings",
+        "title": "Embeddings",
+        "text": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically. Similar meaning should produce nearby vectors, which enables semantic search.",
+        "score": 0.0994
+      },
+      {
+        "chunk_id": "chunking#c0",
+        "doc_id": "chunking",
+        "title": "Chunking for retrieval",
+        "text": "Chunking splits documents into retrievable passages. Chunks that are too large dilute the matching signal and waste context, while chunks that are too small can lose the sentence that explains a term.",
+        "score": 0.0562
+      }
+    ],
+    "primary_retrieved": [
+      {
+        "chunk_id": "regularisation#c0",
+        "doc_id": "regularisation",
+        "title": "Regularisation",
+        "text": "Regularisation penalises complexity so the model prefers simpler explanations unless the data strongly supports extra detail. L1 can shrink some coefficients exactly to zero, which helps feature selection. L2 shrinks coefficients smoothly and often stabilises correlated features. Tune the penalty strength with validation.",
+        "score": 0.4449
+      },
+      {
+        "chunk_id": "embeddings#c0",
+        "doc_id": "embeddings",
+        "title": "Embeddings",
+        "text": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically. Similar meaning should produce nearby vectors, which enables semantic search.",
+        "score": 0.0994
+      },
+      {
+        "chunk_id": "chunking#c0",
+        "doc_id": "chunking",
+        "title": "Chunking for retrieval",
+        "text": "Chunking splits documents into retrievable passages. Chunks that are too large dilute the matching signal and waste context, while chunks that are too small can lose the sentence that explains a term.",
+        "score": 0.0562
+      }
+    ],
+    "corrective_trace": [
+      {
+        "step": "evaluate_primary",
+        "verdicts": [
+          {
+            "chunk_id": "regularisation#c0",
+            "verdict": "Correct",
+            "confidence": 0.5649,
+            "overlap": [
+              "coefficients",
+              "exactly",
+              "l1",
+              "penalty",
+              "which",
+              "zero"
+            ],
+            "unknown": []
+          },
+          {
+            "chunk_id": "embeddings#c0",
+            "verdict": "Ambiguous",
+            "confidence": 0.1594,
+            "overlap": [
+              "that",
+              "which"
+            ],
+            "unknown": []
+          },
+          {
+            "chunk_id": "chunking#c0",
+            "verdict": "Incorrect",
+            "confidence": 0.0862,
+            "overlap": [
+              "that"
+            ],
+            "unknown": []
+          }
+        ],
+        "best_verdict": "Correct"
+      },
+      {
+        "step": "action",
+        "action": "refine_only",
+        "fallback_triggered": false
+      },
+      {
+        "step": "knowledge_refinement",
+        "primary_strips_kept": [
+          {
+            "citation": "regularisation#c0",
+            "overlap": 5
+          }
+        ],
+        "fallback_strips_kept": []
+      },
+      {
+        "step": "decision",
+        "token": "[Answer]",
+        "strips_used": 1,
+        "sources_used": [
+          "primary"
+        ]
+      }
+    ],
+    "action": "refine_only",
+    "fallback_triggered": false,
+    "primary_verdicts": [
+      "Correct",
+      "Ambiguous",
+      "Incorrect"
+    ],
+    "fallback_verdicts": [],
+    "query_variants": [
+      "L1 coefficients exactly zero: which penalty does that?"
+    ],
+    "strips": [
+      {
+        "sentence": "L1 can shrink some coefficients exactly to zero, which helps feature selection.",
+        "citation": "regularisation#c0",
+        "source": "primary",
+        "chunk_verdict": "Correct",
+        "overlap": 5,
+        "overlap_terms": [
+          "coefficients",
+          "exactly",
+          "l1",
+          "which",
+          "zero"
+        ],
+        "order": 1
+      }
+    ],
+    "answer": "L1 can shrink some coefficients exactly to zero, which helps feature selection. [regularisation#c0]",
+    "refused": false,
+    "citations": [
+      "regularisation#c0"
+    ],
+    "partial": false
+  },
+  {
+    "question": "Months after launch the data changed and results got worse over time. What do we watch?",
+    "retrieved": [
+      {
+        "chunk_id": "overfitting#c0",
+        "doc_id": "overfitting",
+        "title": "Overfitting controls",
+        "text": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data. Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. Adding model capacity without better validation usually makes the problem worse.",
+        "score": 0.1543
+      },
+      {
+        "chunk_id": "data-leakage#c0",
+        "doc_id": "data-leakage",
+        "title": "Data leakage",
+        "text": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision. Fit imputers, scalers, feature selectors, and target encoders inside each training fold.",
+        "score": 0.1539
+      },
+      {
+        "chunk_id": "model-drift#c0",
+        "doc_id": "model-drift",
+        "title": "Model drift",
+        "text": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. Monitor input distributions, prediction distributions, delayed labels, and business outcomes. A retraining trigger should be based on measured degradation, not only on a calendar.",
+        "score": 0.1436
+      },
+      {
+        "chunk_id": "fallback-gradient-boosting#c0",
+        "doc_id": "fallback-gradient-boosting",
+        "title": "Gradient boosting (fallback source)",
+        "text": "Gradient boosting builds decision trees one after another, where each new tree fits the residual errors of the ensemble so far.",
+        "score": 0.048172,
+        "rrf_score": 0.048172,
+        "found_by_variants": 3,
+        "best_variant_score": 0.1559
+      },
+      {
+        "chunk_id": "fallback-attention#c0",
+        "doc_id": "fallback-attention",
+        "title": "Self-attention and transformers (fallback source)",
+        "text": "Self-attention lets every token in a sequence weigh how much it should attend to every other token. Queries, keys and values are learned projections of the token embeddings, and the attention weights mix the values into a context-aware representation.",
+        "score": 0.046696,
+        "rrf_score": 0.046696,
+        "found_by_variants": 3,
+        "best_variant_score": 0.0
+      },
+      {
+        "chunk_id": "fallback-gradient-boosting#c2",
+        "doc_id": "fallback-gradient-boosting",
+        "title": "Gradient boosting (fallback source)",
+        "text": "XGBoost is a popular gradient boosting library for tabular data, and its learning rate interacts with tree depth and the number of trees.",
+        "score": 0.046671,
+        "rrf_score": 0.046671,
+        "found_by_variants": 3,
+        "best_variant_score": 0.1016
+      }
+    ],
+    "primary_retrieved": [
+      {
+        "chunk_id": "overfitting#c0",
+        "doc_id": "overfitting",
+        "title": "Overfitting controls",
+        "text": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data. Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. Adding model capacity without better validation usually makes the problem worse.",
+        "score": 0.1543
+      },
+      {
+        "chunk_id": "data-leakage#c0",
+        "doc_id": "data-leakage",
+        "title": "Data leakage",
+        "text": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision. Fit imputers, scalers, feature selectors, and target encoders inside each training fold.",
+        "score": 0.1539
+      },
+      {
+        "chunk_id": "model-drift#c0",
+        "doc_id": "model-drift",
+        "title": "Model drift",
+        "text": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. Monitor input distributions, prediction distributions, delayed labels, and business outcomes. A retraining trigger should be based on measured degradation, not only on a calendar.",
+        "score": 0.1436
+      }
+    ],
+    "corrective_trace": [
+      {
+        "step": "evaluate_primary",
+        "verdicts": [
+          {
+            "chunk_id": "overfitting#c0",
+            "verdict": "Ambiguous",
+            "confidence": 0.2143,
+            "overlap": [
+              "data",
+              "worse"
+            ],
+            "unknown": []
+          },
+          {
+            "chunk_id": "data-leakage#c0",
+            "verdict": "Ambiguous",
+            "confidence": 0.2139,
+            "overlap": [
+              "data",
+              "time"
+            ],
+            "unknown": []
+          },
+          {
+            "chunk_id": "model-drift#c0",
+            "verdict": "Ambiguous",
+            "confidence": 0.2636,
+            "overlap": [
+              "after",
+              "data",
+              "degradation",
+              "drift",
+              "monitor",
+              "production",
+              "retraining"
+            ],
+            "unknown": []
+          }
+        ],
+        "best_verdict": "Ambiguous"
+      },
+      {
+        "step": "action",
+        "action": "refine_and_fallback",
+        "fallback_triggered": true
+      },
+      {
+        "step": "evaluate_fallback",
+        "query_variants": [
+          "Months after launch the data changed and results got worse over time. What do we watch?",
+          "Months after launch the data changed and results got worse over time. What do we watch? drift production monitor distribution degradation retraining",
+          "drift production monitor distribution degradation retraining"
+        ],
+        "verdicts": [
+          {
+            "chunk_id": "fallback-gradient-boosting#c0",
+            "verdict": "Ambiguous",
+            "confidence": 0.1859,
+            "overlap": [
+              "after"
+            ],
+            "unknown": []
+          },
+          {
+            "chunk_id": "fallback-attention#c0",
+            "verdict": "Incorrect",
+            "confidence": 0.0,
+            "overlap": [],
+            "unknown": []
+          },
+          {
+            "chunk_id": "fallback-gradient-boosting#c2",
+            "verdict": "Incorrect",
+            "confidence": 0.1316,
+            "overlap": [
+              "data"
+            ],
+            "unknown": []
+          }
+        ]
+      },
+      {
+        "step": "knowledge_refinement",
+        "primary_strips_kept": [
+          {
+            "citation": "model-drift#c0",
+            "overlap": 4
+          }
+        ],
+        "fallback_strips_kept": [
+          {
+            "citation": "fallback-gradient-boosting#c0",
+            "overlap": 1
+          }
+        ]
+      },
+      {
+        "step": "decision",
+        "token": "[Answer]",
+        "strips_used": 1,
+        "sources_used": [
+          "primary"
+        ]
+      }
+    ],
+    "action": "refine_and_fallback",
+    "fallback_triggered": true,
+    "primary_verdicts": [
+      "Ambiguous",
+      "Ambiguous",
+      "Ambiguous"
+    ],
+    "fallback_verdicts": [
+      "Ambiguous",
+      "Incorrect",
+      "Incorrect"
+    ],
+    "query_variants": [
+      "Months after launch the data changed and results got worse over time. What do we watch?",
+      "Months after launch the data changed and results got worse over time. What do we watch? drift production monitor distribution degradation retraining",
+      "drift production monitor distribution degradation retraining"
+    ],
+    "strips": [
+      {
+        "sentence": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment.",
+        "citation": "model-drift#c0",
+        "source": "primary",
+        "chunk_verdict": "Ambiguous",
+        "overlap": 4,
+        "overlap_terms": [
+          "after",
+          "data",
+          "drift",
+          "production"
+        ],
+        "order": 0
+      }
+    ],
+    "answer": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. [model-drift#c0]",
+    "refused": false,
+    "citations": [
+      "model-drift#c0"
+    ],
+    "partial": false
+  },
+  {
+    "question": "How does gradient boosting build trees one after another to fix errors?",
+    "retrieved": [
+      {
+        "chunk_id": "embeddings#c0",
+        "doc_id": "embeddings",
+        "title": "Embeddings",
+        "text": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically. Similar meaning should produce nearby vectors, which enables semantic search.",
+        "score": 0.1098
+      },
+      {
+        "chunk_id": "rag-evaluation#c0",
+        "doc_id": "rag-evaluation",
+        "title": "Evaluating RAG",
+        "text": "Evaluate retrieval separately from generation. Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found.",
+        "score": 0.107
+      },
+      {
+        "chunk_id": "model-drift#c0",
+        "doc_id": "model-drift",
+        "title": "Model drift",
+        "text": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. Monitor input distributions, prediction distributions, delayed labels, and business outcomes. A retraining trigger should be based on measured degradation, not only on a calendar.",
+        "score": 0.093
+      },
+      {
+        "chunk_id": "fallback-gradient-boosting#c0",
+        "doc_id": "fallback-gradient-boosting",
+        "title": "Gradient boosting (fallback source)",
+        "text": "Gradient boosting builds decision trees one after another, where each new tree fits the residual errors of the ensemble so far.",
+        "score": 0.016393,
+        "rrf_score": 0.016393,
+        "found_by_variants": 1,
+        "best_variant_score": 0.6152
+      },
+      {
+        "chunk_id": "fallback-gradient-boosting#c2",
+        "doc_id": "fallback-gradient-boosting",
+        "title": "Gradient boosting (fallback source)",
+        "text": "XGBoost is a popular gradient boosting library for tabular data, and its learning rate interacts with tree depth and the number of trees.",
+        "score": 0.016129,
+        "rrf_score": 0.016129,
+        "found_by_variants": 1,
+        "best_variant_score": 0.2373
+      },
+      {
+        "chunk_id": "fallback-gradient-boosting#c1",
+        "doc_id": "fallback-gradient-boosting",
+        "title": "Gradient boosting (fallback source)",
+        "text": "The learning rate shrinks each tree's contribution, so a smaller learning rate usually needs more trees and must be tuned with validation rather than copied as an exact value.",
+        "score": 0.015873,
+        "rrf_score": 0.015873,
+        "found_by_variants": 1,
+        "best_variant_score": 0.1323
+      }
+    ],
+    "primary_retrieved": [
+      {
+        "chunk_id": "embeddings#c0",
+        "doc_id": "embeddings",
+        "title": "Embeddings",
+        "text": "An embedding maps text or another object to a numeric vector so that related items can be compared geometrically. Similar meaning should produce nearby vectors, which enables semantic search.",
+        "score": 0.1098
+      },
+      {
+        "chunk_id": "rag-evaluation#c0",
+        "doc_id": "rag-evaluation",
+        "title": "Evaluating RAG",
+        "text": "Evaluate retrieval separately from generation. Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found.",
+        "score": 0.107
+      },
+      {
+        "chunk_id": "model-drift#c0",
+        "doc_id": "model-drift",
+        "title": "Model drift",
+        "text": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. Monitor input distributions, prediction distributions, delayed labels, and business outcomes. A retraining trigger should be based on measured degradation, not only on a calendar.",
+        "score": 0.093
+      }
+    ],
+    "corrective_trace": [
+      {
+        "step": "evaluate_primary",
+        "verdicts": [
+          {
+            "chunk_id": "embeddings#c0",
+            "verdict": "Incorrect",
+            "confidence": 0.0598,
+            "overlap": [
+              "another"
+            ],
+            "unknown": [
+              "boosting",
+              "build",
+              "errors",
+              "fix",
+              "trees"
+            ]
+          },
+          {
+            "chunk_id": "rag-evaluation#c0",
+            "verdict": "Incorrect",
+            "confidence": 0.057,
+            "overlap": [
+              "one"
+            ],
+            "unknown": [
+              "boosting",
+              "build",
+              "errors",
+              "fix",
+              "trees"
+            ]
+          },
+          {
+            "chunk_id": "model-drift#c0",
+            "verdict": "Incorrect",
+            "confidence": 0.043,
+            "overlap": [
+              "after"
+            ],
+            "unknown": [
+              "boosting",
+              "build",
+              "errors",
+              "fix",
+              "trees"
+            ]
+          }
+        ],
+        "best_verdict": "Incorrect"
+      },
+      {
+        "step": "action",
+        "action": "discard_and_fallback",
+        "fallback_triggered": true
+      },
+      {
+        "step": "evaluate_fallback",
+        "query_variants": [
+          "How does gradient boosting build trees one after another to fix errors?"
+        ],
+        "verdicts": [
+          {
+            "chunk_id": "fallback-gradient-boosting#c0",
+            "verdict": "Correct",
+            "confidence": 0.7152,
+            "overlap": [
+              "after",
+              "another",
+              "boosting",
+              "errors",
+              "gradient",
+              "one",
+              "trees"
+            ],
+            "unknown": [
+              "fix"
+            ]
+          },
+          {
+            "chunk_id": "fallback-gradient-boosting#c2",
+            "verdict": "Correct",
+            "confidence": 0.3073,
+            "overlap": [
+              "boosting",
+              "gradient",
+              "trees"
+            ],
+            "unknown": [
+              "fix"
+            ]
+          },
+          {
+            "chunk_id": "fallback-gradient-boosting#c1",
+            "verdict": "Incorrect",
+            "confidence": 0.1423,
+            "overlap": [
+              "trees"
+            ],
+            "unknown": [
+              "fix"
+            ]
+          }
+        ]
+      },
+      {
+        "step": "knowledge_refinement",
+        "primary_strips_kept": [],
+        "fallback_strips_kept": [
+          {
+            "citation": "fallback-gradient-boosting#c0",
+            "overlap": 7
+          }
+        ]
+      },
+      {
+        "step": "decision",
+        "token": "[Answer]",
+        "strips_used": 1,
+        "sources_used": [
+          "fallback"
+        ]
+      }
+    ],
+    "action": "discard_and_fallback",
+    "fallback_triggered": true,
+    "primary_verdicts": [
+      "Incorrect",
+      "Incorrect",
+      "Incorrect"
+    ],
+    "fallback_verdicts": [
+      "Correct",
+      "Correct",
+      "Incorrect"
+    ],
+    "query_variants": [
+      "How does gradient boosting build trees one after another to fix errors?"
+    ],
+    "strips": [
+      {
+        "sentence": "Gradient boosting builds decision trees one after another, where each new tree fits the residual errors of the ensemble so far.",
+        "citation": "fallback-gradient-boosting#c0",
+        "source": "fallback",
+        "chunk_verdict": "Correct",
+        "overlap": 7,
+        "overlap_terms": [
+          "after",
+          "another",
+          "boosting",
+          "errors",
+          "gradient",
+          "one",
+          "trees"
+        ],
+        "order": 0
+      }
+    ],
+    "answer": "Gradient boosting builds decision trees one after another, where each new tree fits the residual errors of the ensemble so far. [fallback-gradient-boosting#c0]",
+    "refused": false,
+    "citations": [
+      "fallback-gradient-boosting#c0"
+    ],
+    "partial": false
+  },
+  {
+    "question": "What exact learning rate should I use for XGBoost on tabular data?",
+    "retrieved": [
+      {
+        "chunk_id": "rag-evaluation#c0",
+        "doc_id": "rag-evaluation",
+        "title": "Evaluating RAG",
+        "text": "Evaluate retrieval separately from generation. Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found.",
+        "score": 0.147
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 0.1145
+      },
+      {
+        "chunk_id": "data-leakage#c0",
+        "doc_id": "data-leakage",
+        "title": "Data leakage",
+        "text": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision. Fit imputers, scalers, feature selectors, and target encoders inside each training fold.",
+        "score": 0.0948
+      },
+      {
+        "chunk_id": "fallback-gradient-boosting#c2",
+        "doc_id": "fallback-gradient-boosting",
+        "title": "Gradient boosting (fallback source)",
+        "text": "XGBoost is a popular gradient boosting library for tabular data, and its learning rate interacts with tree depth and the number of trees.",
+        "score": 0.016393,
+        "rrf_score": 0.016393,
+        "found_by_variants": 1,
+        "best_variant_score": 0.4921
+      },
+      {
+        "chunk_id": "fallback-gradient-boosting#c1",
+        "doc_id": "fallback-gradient-boosting",
+        "title": "Gradient boosting (fallback source)",
+        "text": "The learning rate shrinks each tree's contribution, so a smaller learning rate usually needs more trees and must be tuned with validation rather than copied as an exact value.",
+        "score": 0.016129,
+        "rrf_score": 0.016129,
+        "found_by_variants": 1,
+        "best_variant_score": 0.3481
+      },
+      {
+        "chunk_id": "fallback-pca#c0",
+        "doc_id": "fallback-pca",
+        "title": "Principal component analysis (fallback source)",
+        "text": "Principal component analysis, or PCA, rotates the data onto new axes called principal components, ordered by how much variance each component explains. Keeping the top components compresses the data while preserving most of its variation.",
+        "score": 0.015873,
+        "rrf_score": 0.015873,
+        "found_by_variants": 1,
+        "best_variant_score": 0.0841
+      }
+    ],
+    "primary_retrieved": [
+      {
+        "chunk_id": "rag-evaluation#c0",
+        "doc_id": "rag-evaluation",
+        "title": "Evaluating RAG",
+        "text": "Evaluate retrieval separately from generation. Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found.",
+        "score": 0.147
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 0.1145
+      },
+      {
+        "chunk_id": "data-leakage#c0",
+        "doc_id": "data-leakage",
+        "title": "Data leakage",
+        "text": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision. Fit imputers, scalers, feature selectors, and target encoders inside each training fold.",
+        "score": 0.0948
+      }
+    ],
+    "corrective_trace": [
+      {
+        "step": "evaluate_primary",
+        "verdicts": [
+          {
+            "chunk_id": "rag-evaluation#c0",
+            "verdict": "Incorrect",
+            "confidence": 0.097,
+            "overlap": [
+              "rate"
+            ],
+            "unknown": [
+              "exact",
+              "learning",
+              "tabular",
+              "xgboost"
+            ]
+          },
+          {
+            "chunk_id": "class-imbalance#c0",
+            "verdict": "Incorrect",
+            "confidence": 0.0645,
+            "overlap": [
+              "use"
+            ],
+            "unknown": [
+              "exact",
+              "learning",
+              "tabular",
+              "xgboost"
+            ]
+          },
+          {
+            "chunk_id": "data-leakage#c0",
+            "verdict": "Incorrect",
+            "confidence": 0.0448,
+            "overlap": [
+              "data"
+            ],
+            "unknown": [
+              "exact",
+              "learning",
+              "tabular",
+              "xgboost"
+            ]
+          }
+        ],
+        "best_verdict": "Incorrect"
+      },
+      {
+        "step": "action",
+        "action": "discard_and_fallback",
+        "fallback_triggered": true
+      },
+      {
+        "step": "evaluate_fallback",
+        "query_variants": [
+          "What exact learning rate should I use for XGBoost on tabular data?"
+        ],
+        "verdicts": [
+          {
+            "chunk_id": "fallback-gradient-boosting#c2",
+            "verdict": "Correct",
+            "confidence": 0.6121,
+            "overlap": [
+              "data",
+              "learning",
+              "rate",
+              "tabular",
+              "xgboost"
+            ],
+            "unknown": []
+          },
+          {
+            "chunk_id": "fallback-gradient-boosting#c1",
+            "verdict": "Correct",
+            "confidence": 0.4381,
+            "overlap": [
+              "exact",
+              "learning",
+              "rate"
+            ],
+            "unknown": []
+          },
+          {
+            "chunk_id": "fallback-pca#c0",
+            "verdict": "Incorrect",
+            "confidence": 0.1141,
+            "overlap": [
+              "data"
+            ],
+            "unknown": []
+          }
+        ]
+      },
+      {
+        "step": "knowledge_refinement",
+        "primary_strips_kept": [],
+        "fallback_strips_kept": [
+          {
+            "citation": "fallback-gradient-boosting#c2",
+            "overlap": 5
+          }
+        ]
+      },
+      {
+        "step": "decision",
+        "token": "[PartialAnswer]",
+        "strips_used": 1,
+        "sources_used": [
+          "fallback"
+        ]
+      }
+    ],
+    "action": "discard_and_fallback",
+    "fallback_triggered": true,
+    "primary_verdicts": [
+      "Incorrect",
+      "Incorrect",
+      "Incorrect"
+    ],
+    "fallback_verdicts": [
+      "Correct",
+      "Correct",
+      "Incorrect"
+    ],
+    "query_variants": [
+      "What exact learning rate should I use for XGBoost on tabular data?"
+    ],
+    "strips": [
+      {
+        "sentence": "XGBoost is a popular gradient boosting library for tabular data, and its learning rate interacts with tree depth and the number of trees.",
+        "citation": "fallback-gradient-boosting#c2",
+        "source": "fallback",
+        "chunk_verdict": "Correct",
+        "overlap": 5,
+        "overlap_terms": [
+          "data",
+          "learning",
+          "rate",
+          "tabular",
+          "xgboost"
+        ],
+        "order": 0
+      }
+    ],
+    "answer": "XGBoost is a popular gradient boosting library for tabular data, and its learning rate interacts with tree depth and the number of trees. [fallback-gradient-boosting#c2] Note: the evidence covers only part of this question; the rest is not supported by the knowledge base, so it is not answered here.",
+    "refused": false,
+    "citations": [
+      "fallback-gradient-boosting#c2"
+    ],
+    "partial": true
+  },
+  {
+    "question": "What is the capital of France?",
+    "retrieved": [
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0
+      },
+      {
+        "chunk_id": "bias-variance#c1",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+        "score": 0
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0
+      },
+      {
+        "chunk_id": "fallback-attention#c0",
+        "doc_id": "fallback-attention",
+        "title": "Self-attention and transformers (fallback source)",
+        "text": "Self-attention lets every token in a sequence weigh how much it should attend to every other token. Queries, keys and values are learned projections of the token embeddings, and the attention weights mix the values into a context-aware representation.",
+        "score": 0.016393,
+        "rrf_score": 0.016393,
+        "found_by_variants": 1,
+        "best_variant_score": 0.0
+      },
+      {
+        "chunk_id": "fallback-attention#c1",
+        "doc_id": "fallback-attention",
+        "title": "Self-attention and transformers (fallback source)",
+        "text": "Transformers stack self-attention blocks with feed-forward layers to model long-range dependencies.",
+        "score": 0.016129,
+        "rrf_score": 0.016129,
+        "found_by_variants": 1,
+        "best_variant_score": 0.0
+      },
+      {
+        "chunk_id": "fallback-backpropagation#c0",
+        "doc_id": "fallback-backpropagation",
+        "title": "Backpropagation (fallback source)",
+        "text": "Backpropagation trains a neural network by applying the chain rule backwards through its layers. It computes how much each weight contributed to the loss, producing a gradient for every weight.",
+        "score": 0.015873,
+        "rrf_score": 0.015873,
+        "found_by_variants": 1,
+        "best_variant_score": 0.0
+      }
+    ],
+    "primary_retrieved": [
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0
+      },
+      {
+        "chunk_id": "bias-variance#c1",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+        "score": 0
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0
+      }
+    ],
+    "corrective_trace": [
+      {
+        "step": "evaluate_primary",
+        "verdicts": [
+          {
+            "chunk_id": "bias-variance#c0",
+            "verdict": "Incorrect",
+            "confidence": -0.04,
+            "overlap": [],
+            "unknown": [
+              "capital",
+              "france"
+            ]
+          },
+          {
+            "chunk_id": "bias-variance#c1",
+            "verdict": "Incorrect",
+            "confidence": -0.04,
+            "overlap": [],
+            "unknown": [
+              "capital",
+              "france"
+            ]
+          },
+          {
+            "chunk_id": "calibration#c0",
+            "verdict": "Incorrect",
+            "confidence": -0.04,
+            "overlap": [],
+            "unknown": [
+              "capital",
+              "france"
+            ]
+          }
+        ],
+        "best_verdict": "Incorrect"
+      },
+      {
+        "step": "action",
+        "action": "discard_and_fallback",
+        "fallback_triggered": true
+      },
+      {
+        "step": "evaluate_fallback",
+        "query_variants": [
+          "What is the capital of France?"
+        ],
+        "verdicts": [
+          {
+            "chunk_id": "fallback-attention#c0",
+            "verdict": "Incorrect",
+            "confidence": -0.04,
+            "overlap": [],
+            "unknown": [
+              "capital",
+              "france"
+            ]
+          },
+          {
+            "chunk_id": "fallback-attention#c1",
+            "verdict": "Incorrect",
+            "confidence": -0.04,
+            "overlap": [],
+            "unknown": [
+              "capital",
+              "france"
+            ]
+          },
+          {
+            "chunk_id": "fallback-backpropagation#c0",
+            "verdict": "Incorrect",
+            "confidence": -0.04,
+            "overlap": [],
+            "unknown": [
+              "capital",
+              "france"
+            ]
+          }
+        ]
+      },
+      {
+        "step": "knowledge_refinement",
+        "primary_strips_kept": [],
+        "fallback_strips_kept": []
+      },
+      {
+        "step": "decision",
+        "token": "[Refuse]",
+        "reason": "no Correct/Ambiguous evidence after refinement and fallback"
+      }
+    ],
+    "action": "discard_and_fallback",
+    "fallback_triggered": true,
+    "primary_verdicts": [
+      "Incorrect",
+      "Incorrect",
+      "Incorrect"
+    ],
+    "fallback_verdicts": [
+      "Incorrect",
+      "Incorrect",
+      "Incorrect"
+    ],
+    "query_variants": [
+      "What is the capital of France?"
+    ],
+    "strips": [],
+    "answer": "I do not have enough evidence in the knowledge base to answer that. Try asking about the ML interview topics covered in the corpus.",
+    "refused": true,
+    "citations": [],
+    "partial": false
+  }
+]
