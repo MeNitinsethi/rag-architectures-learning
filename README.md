@@ -5,7 +5,7 @@ in a single repository by Nitin Sethi / Unwrapping AI. The purpose is
 learning: each project is small enough to read end to end, uses original
 code, and is measured before the next architecture is added.
 
-No paid APIs or API keys are required for Projects 1–3; the whole series
+No paid APIs or API keys are required for Projects 1–4; the whole series
 is Python end to end. Later projects will state their requirements
 explicitly before anything is added.
 
@@ -16,7 +16,7 @@ explicitly before anything is added.
 | 1 | [Naive RAG](project-01-naive-rag/) | Chunking, TF-IDF retrieval from scratch, grounded cited answers, refusal, recall@k evaluation | Built |
 | 2 | [Multi-Query RAG](project-02-multi-query-rag/) | Deterministic query expansion, per-variant retrieval, Reciprocal Rank Fusion | Built |
 | 3 | [Hybrid Search RAG](project-03-hybrid-search-rag/) | BM25 keyword retrieval from scratch + TF-IDF, fused with Reciprocal Rank Fusion | Built |
-| 4 | Self-RAG | The system critiques its own retrieval and answer before responding | Planned |
+| 4 | [Self-RAG](project-04-self-rag/) | Deterministic reflection loop: retrieve decision, chunk grading, support and usefulness checks, one revision, partial answers | Built |
 | 5 | Corrective RAG | Detecting weak retrieval and correcting it before answering | Planned |
 | 6 | GraphRAG | Entities and relationships as a graph for connected questions | Planned |
 | 7 | Agentic RAG | A planner that chooses tools and retrieval steps | Planned |
@@ -79,6 +79,23 @@ recall@3 (0.9688 harder set, 0.9821 combined) but not on answered rate
 (0.8125 vs 1.0000 on paraphrases): hybrid ranking and query expansion
 fix different failure modes. The exact-term set saturates at 1.0000 for
 every system, because TF-IDF is already lexical.
+
+## Run Project 4
+
+```bash
+cd project-04-self-rag
+python3 code/self_rag.py
+python3 -m unittest discover -s code -v
+```
+
+Project 4 adds a documented reflection set (partial-evidence and
+unsupported lure questions) and measures all four systems on the combined
+set, the reflection set, and both together. Self-RAG matches the best
+recall@3 (0.9821 combined) and answered rate (1.0000), answers all six
+partial questions with the gap stated, refuses all six lure questions, and
+drops the unsupported-sentence rate to 0.0000 (Naive 0.3623, Multi-Query
+0.2099, Hybrid 0.4353 grand total). Reflection here is a deterministic
+teaching simulation of Self-RAG's reflection tokens, not a trained model.
 
 ## Rules for this series
 
