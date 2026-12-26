@@ -5,7 +5,7 @@ in a single repository by Nitin Sethi / Unwrapping AI. The purpose is
 learning: each project is small enough to read end to end, uses original
 code, and is measured before the next architecture is added.
 
-No paid APIs or API keys are required for Projects 1–6; the whole series
+No paid APIs or API keys are required for Projects 1–7; the whole series
 is Python end to end. Later projects will state their requirements
 explicitly before anything is added.
 
@@ -19,7 +19,7 @@ explicitly before anything is added.
 | 4 | [Self-RAG](project-04-self-rag/) | Deterministic reflection loop: retrieve decision, chunk grading, support and usefulness checks, one revision, partial answers | Built |
 | 5 | [Corrective RAG](project-05-corrective-rag/) | Retrieval evaluator (Correct/Ambiguous/Incorrect), knowledge refinement, local fallback corpus | Built |
 | 6 | [GraphRAG](project-06-graphrag/) | Entity/relationship graph, label-propagation communities, local vs global search | Built |
-| 7 | Agentic RAG | A planner that chooses tools and retrieval steps | Planned |
+| 7 | [Agentic RAG](project-07-agentic-rag/) | Rule-based planner simulation: decomposition, tool routing, observation grading, re-planning, step budget | Built |
 | 8 | Multi-Hop RAG | Chaining evidence across documents for multi-step questions | Planned |
 
 See [ROADMAP.md](ROADMAP.md) for the comparison rules that keep the series
@@ -130,6 +130,27 @@ reaches recall@3 0.7917 and relationship success 0.5000 (earlier systems
 0.6583–0.6917 and 0.1000–0.2000), while fallback recall stays 0.0000:
 graph structure buys connection, not coverage. Extraction is a documented
 lexicon and summaries are extractive; no LLM is used.
+
+## Run Project 7
+
+```bash
+cd project-07-agentic-rag
+python3 code/agentic_rag.py
+python3 -m unittest discover -s code -v
+```
+
+Project 7 adds a documented multi-step/tool-choice question set and
+measures all seven systems on the combined, reflection, fallback,
+relationship, agentic and grand-total sets. The agent decomposes
+compound questions, routes sub-goals to the earlier projects as tools
+(plus a safe calculator and structured lookup), grades observations,
+re-plans on weak evidence, and stops on satisfaction, loop prevention
+or a 6-call step budget. On the agentic set it reaches recall@3 1.0000
+and multi-step success 1.0000 (best earlier system 0.8583 / 0.4000) at
+2.0000 average tool calls; grand-total recall is 0.9583 with
+unsupported sentences 0.0000. The planner is a deterministic rule-based
+simulation, not an LLM agent, and GraphRAG alone still beats it on the
+combined set (recall 1.0000 vs 0.9821).
 
 ## Rules for this series
 
