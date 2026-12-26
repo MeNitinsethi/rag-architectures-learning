@@ -1,0 +1,821 @@
+[
+  {
+    "question": "What does calibration mean, and what exact threshold should a hospital use for screening?",
+    "retrieved": [
+      {
+        "chunk_id": "precision-recall#c1",
+        "doc_id": "precision-recall",
+        "title": "Precision and recall",
+        "text": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+        "score": 0.04866,
+        "rrf_score": 0.04866,
+        "found_by_variants": 3,
+        "best_variant_score": 0.6159
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 0.047371,
+        "rrf_score": 0.047371,
+        "found_by_variants": 3,
+        "best_variant_score": 0.1533
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0.046724,
+        "rrf_score": 0.046724,
+        "found_by_variants": 3,
+        "best_variant_score": 0.2403
+      }
+    ],
+    "reflection_trace": [
+      {
+        "step": "retrieve_decision",
+        "token": "[Retrieve]",
+        "question_terms": [
+          "calibration",
+          "exact",
+          "hospital",
+          "mean",
+          "screening",
+          "threshold",
+          "use"
+        ],
+        "known_terms": [
+          "calibration",
+          "threshold",
+          "use"
+        ],
+        "unknown_terms": [
+          "exact",
+          "hospital",
+          "mean",
+          "screening"
+        ]
+      },
+      {
+        "step": "grade_chunks",
+        "pass": 1,
+        "grades": [
+          {
+            "chunk_id": "calibration#c0",
+            "token": "[Relevant]",
+            "score": 0.2403,
+            "overlap": [
+              "calibration"
+            ]
+          },
+          {
+            "chunk_id": "roc-auc#c1",
+            "token": "[Irrelevant]",
+            "score": 0.1793,
+            "overlap": [
+              "threshold"
+            ]
+          },
+          {
+            "chunk_id": "precision-recall#c1",
+            "token": "[Irrelevant]",
+            "score": 0.1351,
+            "overlap": [
+              "threshold"
+            ]
+          }
+        ]
+      },
+      {
+        "step": "draft_and_check",
+        "pass": 1,
+        "draft": [
+          {
+            "sentence": "Ranking metrics such as AUC do not guarantee calibration.",
+            "citation": "calibration#c0",
+            "supported": true,
+            "reflection_token": "[Supported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": true
+          },
+          {
+            "sentence": "Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+            "citation": "calibration#c0",
+            "supported": true,
+            "reflection_token": "[Supported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": true
+          },
+          {
+            "sentence": "Report a threshold-based metric for the actual decision as well.",
+            "citation": "roc-auc#c1",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          },
+          {
+            "sentence": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+            "citation": "precision-recall#c1",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          }
+        ],
+        "usefulness": {
+          "token": "[Incomplete]",
+          "question_term_coverage": 0.1429,
+          "complete": false
+        }
+      },
+      {
+        "step": "revise_retrieve_expanded",
+        "pass": 2,
+        "query_variants": [
+          "What does calibration mean, and what exact threshold should a hospital use for screening?",
+          "What does calibration mean, and what exact threshold should a hospital use for screening? precision recall false alarm missed case",
+          "precision recall false alarm missed case"
+        ],
+        "grades": [
+          {
+            "chunk_id": "precision-recall#c1",
+            "token": "[Relevant]",
+            "score": 0.6159,
+            "overlap": [
+              "alarm",
+              "case",
+              "false",
+              "missed",
+              "threshold"
+            ]
+          },
+          {
+            "chunk_id": "class-imbalance#c0",
+            "token": "[Relevant]",
+            "score": 0.1533,
+            "overlap": [
+              "precision",
+              "recall",
+              "use"
+            ]
+          },
+          {
+            "chunk_id": "calibration#c0",
+            "token": "[Relevant]",
+            "score": 0.2403,
+            "overlap": [
+              "calibration"
+            ]
+          }
+        ]
+      },
+      {
+        "step": "draft_and_check",
+        "pass": 2,
+        "draft": [
+          {
+            "sentence": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+            "citation": "precision-recall#c1",
+            "supported": true,
+            "reflection_token": "[Supported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": true
+          },
+          {
+            "sentence": "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+            "citation": "class-imbalance#c0",
+            "supported": true,
+            "reflection_token": "[Supported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": true
+          },
+          {
+            "sentence": "Ranking metrics such as AUC do not guarantee calibration.",
+            "citation": "calibration#c0",
+            "supported": true,
+            "reflection_token": "[Supported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": true
+          },
+          {
+            "sentence": "Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+            "citation": "calibration#c0",
+            "supported": true,
+            "reflection_token": "[Supported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": true
+          }
+        ],
+        "usefulness": {
+          "token": "[Incomplete]",
+          "question_term_coverage": 0.4286,
+          "complete": false
+        }
+      },
+      {
+        "step": "decision",
+        "token": "[PartialAnswer]",
+        "supported_sentences": 3,
+        "dropped_unsupported": 0
+      }
+    ],
+    "draft_sentences": [
+      {
+        "sentence": "Ranking metrics such as AUC do not guarantee calibration.",
+        "citation": "calibration#c0",
+        "supported": true,
+        "reflection_token": "[Supported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": true
+      },
+      {
+        "sentence": "Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "citation": "calibration#c0",
+        "supported": true,
+        "reflection_token": "[Supported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": true
+      },
+      {
+        "sentence": "Report a threshold-based metric for the actual decision as well.",
+        "citation": "roc-auc#c1",
+        "supported": false,
+        "reflection_token": "[Unsupported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": false
+      },
+      {
+        "sentence": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone.",
+        "citation": "precision-recall#c1",
+        "supported": false,
+        "reflection_token": "[Unsupported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": false
+      }
+    ],
+    "unsupported_before": 2,
+    "draft_sentence_count": 4,
+    "unsupported_after": 0,
+    "final_sentence_count": 3,
+    "answer": "Choose the operating threshold from the cost of a false alarm versus the cost of a missed case, not from accuracy alone. [precision-recall#c1] Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix. [class-imbalance#c0] Ranking metrics such as AUC do not guarantee calibration. [calibration#c0] Note: the evidence covers only part of this question; the rest is not supported by the knowledge base, so it is not answered here.",
+    "refused": false,
+    "citations": [
+      "calibration#c0",
+      "class-imbalance#c0",
+      "precision-recall#c1"
+    ],
+    "partial": true
+  },
+  {
+    "question": "What exact learning rate should I use for XGBoost on tabular data?",
+    "retrieved": [
+      {
+        "chunk_id": "rag-evaluation#c0",
+        "doc_id": "rag-evaluation",
+        "title": "Evaluating RAG",
+        "text": "Evaluate retrieval separately from generation. Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found.",
+        "score": 0.016393,
+        "rrf_score": 0.016393,
+        "found_by_variants": 1,
+        "best_variant_score": 0.147
+      },
+      {
+        "chunk_id": "class-imbalance#c0",
+        "doc_id": "class-imbalance",
+        "title": "Class imbalance",
+        "text": "With severe class imbalance, accuracy can be high even when the model never finds the rare positive class. Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "score": 0.016129,
+        "rrf_score": 0.016129,
+        "found_by_variants": 1,
+        "best_variant_score": 0.1145
+      },
+      {
+        "chunk_id": "data-leakage#c0",
+        "doc_id": "data-leakage",
+        "title": "Data leakage",
+        "text": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision. Fit imputers, scalers, feature selectors, and target encoders inside each training fold.",
+        "score": 0.015873,
+        "rrf_score": 0.015873,
+        "found_by_variants": 1,
+        "best_variant_score": 0.0948
+      }
+    ],
+    "reflection_trace": [
+      {
+        "step": "retrieve_decision",
+        "token": "[Retrieve]",
+        "question_terms": [
+          "data",
+          "exact",
+          "learning",
+          "rate",
+          "tabular",
+          "use",
+          "xgboost"
+        ],
+        "known_terms": [
+          "data",
+          "rate",
+          "use"
+        ],
+        "unknown_terms": [
+          "exact",
+          "learning",
+          "tabular",
+          "xgboost"
+        ]
+      },
+      {
+        "step": "grade_chunks",
+        "pass": 1,
+        "grades": [
+          {
+            "chunk_id": "rag-evaluation#c0",
+            "token": "[Irrelevant]",
+            "score": 0.147,
+            "overlap": [
+              "rate"
+            ]
+          },
+          {
+            "chunk_id": "class-imbalance#c0",
+            "token": "[Irrelevant]",
+            "score": 0.1145,
+            "overlap": [
+              "use"
+            ]
+          },
+          {
+            "chunk_id": "data-leakage#c0",
+            "token": "[Irrelevant]",
+            "score": 0.0948,
+            "overlap": [
+              "data"
+            ]
+          }
+        ]
+      },
+      {
+        "step": "draft_and_check",
+        "pass": 1,
+        "draft": [
+          {
+            "sentence": "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found.",
+            "citation": "rag-evaluation#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          },
+          {
+            "sentence": "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+            "citation": "class-imbalance#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          },
+          {
+            "sentence": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision.",
+            "citation": "data-leakage#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          }
+        ],
+        "usefulness": {
+          "token": "[Incomplete]",
+          "question_term_coverage": 0.0,
+          "complete": false
+        }
+      },
+      {
+        "step": "revise_retrieve_expanded",
+        "pass": 2,
+        "query_variants": [
+          "What exact learning rate should I use for XGBoost on tabular data?"
+        ],
+        "grades": [
+          {
+            "chunk_id": "rag-evaluation#c0",
+            "token": "[Irrelevant]",
+            "score": 0.147,
+            "overlap": [
+              "rate"
+            ]
+          },
+          {
+            "chunk_id": "class-imbalance#c0",
+            "token": "[Irrelevant]",
+            "score": 0.1145,
+            "overlap": [
+              "use"
+            ]
+          },
+          {
+            "chunk_id": "data-leakage#c0",
+            "token": "[Irrelevant]",
+            "score": 0.0948,
+            "overlap": [
+              "data"
+            ]
+          }
+        ]
+      },
+      {
+        "step": "draft_and_check",
+        "pass": 2,
+        "draft": [
+          {
+            "sentence": "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found.",
+            "citation": "rag-evaluation#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          },
+          {
+            "sentence": "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+            "citation": "class-imbalance#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          },
+          {
+            "sentence": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision.",
+            "citation": "data-leakage#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          }
+        ],
+        "usefulness": {
+          "token": "[Incomplete]",
+          "question_term_coverage": 0.0,
+          "complete": false
+        }
+      },
+      {
+        "step": "decision",
+        "token": "[Refuse]",
+        "reason": "no supported sentence after revision"
+      }
+    ],
+    "draft_sentences": [
+      {
+        "sentence": "Recall at k asks whether the needed evidence appears in the top k retrieved passages, while hit rate asks whether at least one relevant passage was found.",
+        "citation": "rag-evaluation#c0",
+        "supported": false,
+        "reflection_token": "[Unsupported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": false
+      },
+      {
+        "sentence": "Use precision, recall, PR AUC, and cost-sensitive thresholds, and inspect the confusion matrix.",
+        "citation": "class-imbalance#c0",
+        "supported": false,
+        "reflection_token": "[Unsupported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": false
+      },
+      {
+        "sentence": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision.",
+        "citation": "data-leakage#c0",
+        "supported": false,
+        "reflection_token": "[Unsupported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": false
+      }
+    ],
+    "unsupported_before": 3,
+    "draft_sentence_count": 3,
+    "unsupported_after": 0,
+    "final_sentence_count": 0,
+    "answer": "I do not have enough evidence in the knowledge base to answer that. Try asking about the ML interview topics covered in the corpus.",
+    "refused": true,
+    "citations": [],
+    "partial": false
+  },
+  {
+    "question": "Months after launch the data changed and results got worse over time. What do we watch?",
+    "retrieved": [
+      {
+        "chunk_id": "model-drift#c0",
+        "doc_id": "model-drift",
+        "title": "Model drift",
+        "text": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. Monitor input distributions, prediction distributions, delayed labels, and business outcomes. A retraining trigger should be based on measured degradation, not only on a calendar.",
+        "score": 0.04866,
+        "rrf_score": 0.04866,
+        "found_by_variants": 3,
+        "best_variant_score": 0.4278
+      },
+      {
+        "chunk_id": "cross-validation#c0",
+        "doc_id": "cross-validation",
+        "title": "Cross-validation",
+        "text": "Cross-validation estimates generalisation by repeatedly training on some folds and evaluating on held-out folds. Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training. The split design should imitate production.",
+        "score": 0.046642,
+        "rrf_score": 0.046642,
+        "found_by_variants": 3,
+        "best_variant_score": 0.0828
+      },
+      {
+        "chunk_id": "data-leakage#c0",
+        "doc_id": "data-leakage",
+        "title": "Data leakage",
+        "text": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision. Fit imputers, scalers, feature selectors, and target encoders inside each training fold.",
+        "score": 0.04604,
+        "rrf_score": 0.04604,
+        "found_by_variants": 3,
+        "best_variant_score": 0.1539
+      }
+    ],
+    "reflection_trace": [
+      {
+        "step": "retrieve_decision",
+        "token": "[Retrieve]",
+        "question_terms": [
+          "after",
+          "changed",
+          "data",
+          "got",
+          "launch",
+          "months",
+          "over",
+          "results",
+          "time",
+          "watch",
+          "we",
+          "worse"
+        ],
+        "known_terms": [
+          "after",
+          "data",
+          "time",
+          "worse"
+        ],
+        "unknown_terms": [
+          "changed",
+          "got",
+          "launch",
+          "months",
+          "over",
+          "results",
+          "watch",
+          "we"
+        ]
+      },
+      {
+        "step": "grade_chunks",
+        "pass": 1,
+        "grades": [
+          {
+            "chunk_id": "overfitting#c0",
+            "token": "[Irrelevant]",
+            "score": 0.1543,
+            "overlap": [
+              "data",
+              "worse"
+            ]
+          },
+          {
+            "chunk_id": "data-leakage#c0",
+            "token": "[Irrelevant]",
+            "score": 0.1539,
+            "overlap": [
+              "data",
+              "time"
+            ]
+          },
+          {
+            "chunk_id": "model-drift#c0",
+            "token": "[Irrelevant]",
+            "score": 0.1436,
+            "overlap": [
+              "after",
+              "data"
+            ]
+          }
+        ]
+      },
+      {
+        "step": "draft_and_check",
+        "pass": 1,
+        "draft": [
+          {
+            "sentence": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data.",
+            "citation": "overfitting#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          },
+          {
+            "sentence": "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation.",
+            "citation": "overfitting#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          },
+          {
+            "sentence": "Adding model capacity without better validation usually makes the problem worse.",
+            "citation": "overfitting#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          },
+          {
+            "sentence": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision.",
+            "citation": "data-leakage#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          }
+        ],
+        "usefulness": {
+          "token": "[Useful]",
+          "question_term_coverage": 0.0,
+          "complete": true
+        }
+      },
+      {
+        "step": "revise_retrieve_expanded",
+        "pass": 2,
+        "query_variants": [
+          "Months after launch the data changed and results got worse over time. What do we watch?",
+          "Months after launch the data changed and results got worse over time. What do we watch? drift production monitor distribution degradation retraining",
+          "drift production monitor distribution degradation retraining"
+        ],
+        "grades": [
+          {
+            "chunk_id": "model-drift#c0",
+            "token": "[Relevant]",
+            "score": 0.4278,
+            "overlap": [
+              "after",
+              "data",
+              "degradation",
+              "drift",
+              "monitor",
+              "production",
+              "retraining"
+            ]
+          },
+          {
+            "chunk_id": "cross-validation#c0",
+            "token": "[Irrelevant]",
+            "score": 0.0828,
+            "overlap": [
+              "production",
+              "time"
+            ]
+          },
+          {
+            "chunk_id": "data-leakage#c0",
+            "token": "[Irrelevant]",
+            "score": 0.1539,
+            "overlap": [
+              "data",
+              "time"
+            ]
+          }
+        ]
+      },
+      {
+        "step": "draft_and_check",
+        "pass": 2,
+        "draft": [
+          {
+            "sentence": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment.",
+            "citation": "model-drift#c0",
+            "supported": true,
+            "reflection_token": "[Supported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": true
+          },
+          {
+            "sentence": "A retraining trigger should be based on measured degradation, not only on a calendar.",
+            "citation": "model-drift#c0",
+            "supported": true,
+            "reflection_token": "[Supported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": true
+          },
+          {
+            "sentence": "Monitor input distributions, prediction distributions, delayed labels, and business outcomes.",
+            "citation": "model-drift#c0",
+            "supported": true,
+            "reflection_token": "[Supported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": true
+          },
+          {
+            "sentence": "Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training.",
+            "citation": "cross-validation#c0",
+            "supported": false,
+            "reflection_token": "[Unsupported]",
+            "verbatim_in_cited_chunk": true,
+            "cited_chunk_relevant": false
+          }
+        ],
+        "usefulness": {
+          "token": "[Useful]",
+          "question_term_coverage": 0.1667,
+          "complete": true
+        }
+      },
+      {
+        "step": "decision",
+        "token": "[Answer]",
+        "supported_sentences": 3,
+        "dropped_unsupported": 1
+      }
+    ],
+    "draft_sentences": [
+      {
+        "sentence": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data.",
+        "citation": "overfitting#c0",
+        "supported": false,
+        "reflection_token": "[Unsupported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": false
+      },
+      {
+        "sentence": "Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation.",
+        "citation": "overfitting#c0",
+        "supported": false,
+        "reflection_token": "[Unsupported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": false
+      },
+      {
+        "sentence": "Adding model capacity without better validation usually makes the problem worse.",
+        "citation": "overfitting#c0",
+        "supported": false,
+        "reflection_token": "[Unsupported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": false
+      },
+      {
+        "sentence": "Data leakage happens when training uses information that would not be available at prediction time, or when test data influences any fitting decision.",
+        "citation": "data-leakage#c0",
+        "supported": false,
+        "reflection_token": "[Unsupported]",
+        "verbatim_in_cited_chunk": true,
+        "cited_chunk_relevant": false
+      }
+    ],
+    "unsupported_before": 4,
+    "draft_sentence_count": 4,
+    "unsupported_after": 0,
+    "final_sentence_count": 3,
+    "answer": "Model drift occurs when production data or the relationship between inputs and outcomes changes after deployment. [model-drift#c0] A retraining trigger should be based on measured degradation, not only on a calendar. [model-drift#c0] Monitor input distributions, prediction distributions, delayed labels, and business outcomes. [model-drift#c0]",
+    "refused": false,
+    "citations": [
+      "model-drift#c0"
+    ],
+    "partial": false
+  },
+  {
+    "question": "What is the capital of France?",
+    "answer": "I do not have enough evidence in the knowledge base to answer that. Try asking about the ML interview topics covered in the corpus.",
+    "refused": true,
+    "citations": [],
+    "partial": false,
+    "retrieved": [],
+    "reflection_trace": [
+      {
+        "step": "retrieve_decision",
+        "token": "[NoRetrieve]",
+        "question_terms": [
+          "capital",
+          "france"
+        ],
+        "known_terms": [],
+        "unknown_terms": [
+          "capital",
+          "france"
+        ]
+      },
+      {
+        "step": "decision",
+        "token": "[Refuse]",
+        "reason": "no known question terms in corpus vocabulary"
+      }
+    ],
+    "draft_sentences": [],
+    "unsupported_before": 0,
+    "draft_sentence_count": 0,
+    "unsupported_after": 0,
+    "final_sentence_count": 0
+  }
+]
