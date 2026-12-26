@@ -10,7 +10,7 @@ its own folder, built and approved one by one.
 | 3 | `project-03-hybrid-search-rag/` | Hybrid Search RAG | Do keyword and vector retrieval cover each other's blind spots? **Built** — BM25 from scratch + TF-IDF, RRF fusion; exact-term set added, all three systems measured (hybrid recall@3 0.9821 combined, answered rate unchanged vs Naive). |
 | 4 | `project-04-self-rag/` | Self-RAG | Can the system judge whether its own evidence and answer are good enough? **Built** — deterministic reflection simulation; reflection set added, all four systems measured (unsupported-sentence rate 0.0000, partial/lure behaviour 1.0000). |
 | 5 | `project-05-corrective-rag/` | Corrective RAG | What happens when retrieval is weak — can the system detect and fix it? **Built** — deterministic Correct/Ambiguous/Incorrect evaluator, strip refinement, local fallback corpus (no live web); fallback set added, all five systems measured (fallback recall 0.0000 → 1.0000, combined recall unchanged vs Naive). |
-| 6 | `project-06-graphrag/` | GraphRAG | Do entity relationships help questions that connect several documents? |
+| 6 | `project-06-graphrag/` | GraphRAG | Do entity relationships help questions that connect several documents? **Built** — deterministic lexicon extraction, sentence-level relationships with provenance, label-propagation communities, local/global routing; relationship set added, all six systems measured (relationship recall@3 0.7917, success 0.5000, fallback recall still 0.0000). |
 | 7 | `project-07-agentic-rag/` | Agentic RAG | Can a planner choose retrieval steps and tools per question? |
 | 8 | `project-08-multi-hop-rag/` | Multi-Hop RAG | Can evidence be chained across documents for multi-step reasoning? |
 

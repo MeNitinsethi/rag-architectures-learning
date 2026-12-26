@@ -5,7 +5,7 @@ in a single repository by Nitin Sethi / Unwrapping AI. The purpose is
 learning: each project is small enough to read end to end, uses original
 code, and is measured before the next architecture is added.
 
-No paid APIs or API keys are required for Projects 1–5; the whole series
+No paid APIs or API keys are required for Projects 1–6; the whole series
 is Python end to end. Later projects will state their requirements
 explicitly before anything is added.
 
@@ -18,7 +18,7 @@ explicitly before anything is added.
 | 3 | [Hybrid Search RAG](project-03-hybrid-search-rag/) | BM25 keyword retrieval from scratch + TF-IDF, fused with Reciprocal Rank Fusion | Built |
 | 4 | [Self-RAG](project-04-self-rag/) | Deterministic reflection loop: retrieve decision, chunk grading, support and usefulness checks, one revision, partial answers | Built |
 | 5 | [Corrective RAG](project-05-corrective-rag/) | Retrieval evaluator (Correct/Ambiguous/Incorrect), knowledge refinement, local fallback corpus | Built |
-| 6 | GraphRAG | Entities and relationships as a graph for connected questions | Planned |
+| 6 | [GraphRAG](project-06-graphrag/) | Entity/relationship graph, label-propagation communities, local vs global search | Built |
 | 7 | Agentic RAG | A planner that chooses tools and retrieval steps | Planned |
 | 8 | Multi-Hop RAG | Chaining evidence across documents for multi-step questions | Planned |
 
@@ -113,6 +113,23 @@ fallback set (earlier systems 0.0000) with answered rate 1.0000 and
 refusal 1.0000, while combined-set recall (0.9643) only matches Naive:
 correction buys coverage, not primary-corpus ranking. The fallback
 triggers on 0.5536 of grand-total questions.
+
+## Run Project 6
+
+```bash
+cd project-06-graphrag
+python3 code/graph_rag.py
+python3 -m unittest discover -s code -v
+```
+
+Project 6 adds a documented relationship/global question set and measures
+all six systems on the combined, reflection, fallback, relationship and
+grand-total sets. GraphRAG builds 51 entities, 111 relationship edges and
+11 communities from the primary corpus. On relationship questions it
+reaches recall@3 0.7917 and relationship success 0.5000 (earlier systems
+0.6583–0.6917 and 0.1000–0.2000), while fallback recall stays 0.0000:
+graph structure buys connection, not coverage. Extraction is a documented
+lexicon and summaries are extractive; no LLM is used.
 
 ## Rules for this series
 
