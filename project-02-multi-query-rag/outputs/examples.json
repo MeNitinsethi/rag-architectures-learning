@@ -1,0 +1,139 @@
+[
+  {
+    "question": "The model is too flexible and keeps memorising training examples. How do I stop it?",
+    "answer": "Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly. [bias-variance#c0] Overfitting means the model learns noise or accidental patterns that do not repeat in new data. [overfitting#c0] Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. [bias-variance#c0]",
+    "refused": false,
+    "citations": [
+      "bias-variance#c0",
+      "overfitting#c0"
+    ],
+    "query_variants": [
+      "The model is too flexible and keeps memorising training examples. How do I stop it?",
+      "The model is too flexible and keeps memorising training examples. How do I stop it? variance memorise noise overfitting",
+      "variance memorise noise overfitting"
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0.048916,
+        "rrf_score": 0.048916,
+        "found_by_variants": 3,
+        "best_variant_score": 0.3894
+      },
+      {
+        "chunk_id": "chunking#c0",
+        "doc_id": "chunking",
+        "title": "Chunking for retrieval",
+        "text": "Chunking splits documents into retrievable passages. Chunks that are too large dilute the matching signal and waste context, while chunks that are too small can lose the sentence that explains a term.",
+        "score": 0.047651,
+        "rrf_score": 0.047651,
+        "found_by_variants": 3,
+        "best_variant_score": 0.2491
+      },
+      {
+        "chunk_id": "overfitting#c0",
+        "doc_id": "overfitting",
+        "title": "Overfitting controls",
+        "text": "Overfitting means the model learns noise or accidental patterns that do not repeat in new data. Useful controls include more representative data, simpler models, regularisation, early stopping, feature selection, and honest validation. Adding model capacity without better validation usually makes the problem worse.",
+        "score": 0.046751,
+        "rrf_score": 0.046751,
+        "found_by_variants": 3,
+        "best_variant_score": 0.2234
+      }
+    ],
+    "best_variant_score": 0.3894
+  },
+  {
+    "question": "Our validation looks perfect because the pipeline is cheating by seeing future answers. What went wrong?",
+    "answer": "Suspiciously perfect validation scores are a reason to audit leakage before celebrating. [data-leakage#c1] Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training. [cross-validation#c0] Fit the scaler on training data only, then apply the same transform to validation and serving. [feature-scaling#c1]",
+    "refused": false,
+    "citations": [
+      "cross-validation#c0",
+      "data-leakage#c1",
+      "feature-scaling#c1"
+    ],
+    "query_variants": [
+      "Our validation looks perfect because the pipeline is cheating by seeing future answers. What went wrong?",
+      "Our validation looks perfect because the pipeline is cheating by seeing future answers. What went wrong? leakage prediction time test data fitting test",
+      "leakage prediction time test data fitting test"
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "data-leakage#c1",
+        "doc_id": "data-leakage",
+        "title": "Data leakage",
+        "text": "Suspiciously perfect validation scores are a reason to audit leakage before celebrating.",
+        "score": 0.048652,
+        "rrf_score": 0.048652,
+        "found_by_variants": 3,
+        "best_variant_score": 0.315
+      },
+      {
+        "chunk_id": "cross-validation#c0",
+        "doc_id": "cross-validation",
+        "title": "Cross-validation",
+        "text": "Cross-validation estimates generalisation by repeatedly training on some folds and evaluating on held-out folds. Use stratified folds for imbalanced classification, grouped folds when repeated entities exist, and time-based splits when the future must not leak into training. The split design should imitate production.",
+        "score": 0.047154,
+        "rrf_score": 0.047154,
+        "found_by_variants": 3,
+        "best_variant_score": 0.1426
+      },
+      {
+        "chunk_id": "feature-scaling#c1",
+        "doc_id": "feature-scaling",
+        "title": "Feature scaling",
+        "text": "Fit the scaler on training data only, then apply the same transform to validation and serving.",
+        "score": 0.045002,
+        "rrf_score": 0.045002,
+        "found_by_variants": 3,
+        "best_variant_score": 0.0765
+      }
+    ],
+    "best_variant_score": 0.315
+  },
+  {
+    "question": "What is the capital of France?",
+    "answer": "I do not have enough evidence in the knowledge base to answer that. Try asking about the ML interview topics covered in the corpus.",
+    "refused": true,
+    "citations": [],
+    "query_variants": [
+      "What is the capital of France?"
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0.016393,
+        "rrf_score": 0.016393,
+        "found_by_variants": 1,
+        "best_variant_score": 0.0
+      },
+      {
+        "chunk_id": "bias-variance#c1",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+        "score": 0.016129,
+        "rrf_score": 0.016129,
+        "found_by_variants": 1,
+        "best_variant_score": 0.0
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0.015873,
+        "rrf_score": 0.015873,
+        "found_by_variants": 1,
+        "best_variant_score": 0.0
+      }
+    ],
+    "best_variant_score": 0.0
+  }
+]
