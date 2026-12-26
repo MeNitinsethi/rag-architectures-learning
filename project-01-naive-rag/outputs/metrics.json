@@ -1,0 +1,336 @@
+{
+  "corpus_documents": 15,
+  "chunks": 25,
+  "top_k": 3,
+  "in_scope_questions": 20,
+  "out_of_scope_questions": 3,
+  "recall_at_3": 1.0,
+  "hit_rate": 1.0,
+  "in_scope_answered_rate": 1.0,
+  "out_of_scope_refusal_rate": 1.0,
+  "rows": [
+    {
+      "question": "What is the difference between bias and variance?",
+      "relevant_docs": [
+        "bias-variance"
+      ],
+      "retrieved_docs": [
+        "bias-variance",
+        "calibration"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.5316
+    },
+    {
+      "question": "How can I control overfitting?",
+      "relevant_docs": [
+        "overfitting"
+      ],
+      "retrieved_docs": [
+        "chunking",
+        "overfitting",
+        "rag-basics"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.2556
+    },
+    {
+      "question": "When should I choose precision over recall?",
+      "relevant_docs": [
+        "precision-recall"
+      ],
+      "retrieved_docs": [
+        "class-imbalance",
+        "precision-recall"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.4092
+    },
+    {
+      "question": "What does ROC AUC measure and what does it miss?",
+      "relevant_docs": [
+        "roc-auc"
+      ],
+      "retrieved_docs": [
+        "class-imbalance",
+        "roc-auc"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.4234
+    },
+    {
+      "question": "How does data leakage inflate validation scores?",
+      "relevant_docs": [
+        "data-leakage"
+      ],
+      "retrieved_docs": [
+        "data-leakage",
+        "feature-scaling"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.6081
+    },
+    {
+      "question": "Which cross-validation split should imitate production?",
+      "relevant_docs": [
+        "cross-validation"
+      ],
+      "retrieved_docs": [
+        "cross-validation",
+        "embeddings",
+        "regularisation"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.397
+    },
+    {
+      "question": "How do L1 and L2 regularisation differ?",
+      "relevant_docs": [
+        "regularisation"
+      ],
+      "retrieved_docs": [
+        "bias-variance",
+        "overfitting",
+        "regularisation"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.3389
+    },
+    {
+      "question": "Why does feature scaling matter for distance models?",
+      "relevant_docs": [
+        "feature-scaling"
+      ],
+      "retrieved_docs": [
+        "feature-scaling",
+        "overfitting"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.6036
+    },
+    {
+      "question": "What is an embedding used for in semantic search?",
+      "relevant_docs": [
+        "embeddings"
+      ],
+      "retrieved_docs": [
+        "bias-variance",
+        "embeddings"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.3665
+    },
+    {
+      "question": "Why can RAG still give an unsupported answer?",
+      "relevant_docs": [
+        "rag-basics"
+      ],
+      "retrieved_docs": [
+        "rag-basics",
+        "rag-evaluation"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.446
+    },
+    {
+      "question": "What goes wrong when retrieval chunks are too large or too small?",
+      "relevant_docs": [
+        "chunking"
+      ],
+      "retrieved_docs": [
+        "chunking",
+        "rag-basics"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.5008
+    },
+    {
+      "question": "How do I evaluate retrieval with recall at k and hit rate?",
+      "relevant_docs": [
+        "rag-evaluation"
+      ],
+      "retrieved_docs": [
+        "precision-recall",
+        "rag-basics",
+        "rag-evaluation"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.4295
+    },
+    {
+      "question": "Why is accuracy misleading with class imbalance?",
+      "relevant_docs": [
+        "class-imbalance"
+      ],
+      "retrieved_docs": [
+        "class-imbalance",
+        "precision-recall"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.5202
+    },
+    {
+      "question": "What does probability calibration mean?",
+      "relevant_docs": [
+        "calibration"
+      ],
+      "retrieved_docs": [
+        "bias-variance",
+        "calibration",
+        "roc-auc"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.3963
+    },
+    {
+      "question": "How should model drift be monitored after deployment?",
+      "relevant_docs": [
+        "model-drift"
+      ],
+      "retrieved_docs": [
+        "bias-variance",
+        "model-drift",
+        "precision-recall"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.4337
+    },
+    {
+      "question": "My model memorises noise and fails on new examples. What is happening?",
+      "relevant_docs": [
+        "bias-variance",
+        "overfitting"
+      ],
+      "retrieved_docs": [
+        "bias-variance",
+        "overfitting",
+        "precision-recall"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.275
+    },
+    {
+      "question": "The score says eighty percent but events happen half the time. What should I check?",
+      "relevant_docs": [
+        "calibration"
+      ],
+      "retrieved_docs": [
+        "calibration",
+        "rag-basics",
+        "rag-evaluation"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.276
+    },
+    {
+      "question": "Production behaviour changed months after launch. What should I monitor?",
+      "relevant_docs": [
+        "model-drift"
+      ],
+      "retrieved_docs": [
+        "bias-variance",
+        "cross-validation",
+        "model-drift"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.3103
+    },
+    {
+      "question": "The rare class is never found but the headline score looks great. Why?",
+      "relevant_docs": [
+        "class-imbalance"
+      ],
+      "retrieved_docs": [
+        "class-imbalance",
+        "roc-auc"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.3148
+    },
+    {
+      "question": "Passages are huge and the matching signal gets diluted. What should change?",
+      "relevant_docs": [
+        "chunking"
+      ],
+      "retrieved_docs": [
+        "chunking",
+        "rag-basics"
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "refused": false,
+      "top_score": 0.3164
+    },
+    {
+      "question": "What is the capital of France?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "bias-variance",
+        "bias-variance",
+        "calibration"
+      ],
+      "refused": true,
+      "top_score": 0.0
+    },
+    {
+      "question": "How do I bake sourdough bread at home?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "bias-variance",
+        "bias-variance",
+        "calibration"
+      ],
+      "refused": true,
+      "top_score": 0.0
+    },
+    {
+      "question": "Who won the football match yesterday?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "bias-variance",
+        "bias-variance",
+        "calibration"
+      ],
+      "refused": true,
+      "top_score": 0.0
+    }
+  ]
+}

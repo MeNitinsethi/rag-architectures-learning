@@ -1,0 +1,101 @@
+[
+  {
+    "question": "What is the difference between bias and variance?",
+    "answer": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance. [bias-variance#c1] Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. [bias-variance#c0] Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly. [bias-variance#c0]",
+    "refused": false,
+    "citations": [
+      "bias-variance#c0",
+      "bias-variance#c1"
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "bias-variance#c1",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+        "score": 0.5316
+      },
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0.4941
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0.0
+      }
+    ],
+    "top_score": 0.5316,
+    "term_coverage": 0.6667
+  },
+  {
+    "question": "Why can RAG still give an unsupported answer?",
+    "answer": "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer. [rag-basics#c1] Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence. [rag-basics#c0] The retrieval step grounds the answer and makes citations possible. [rag-basics#c0]",
+    "refused": false,
+    "citations": [
+      "rag-basics#c0",
+      "rag-basics#c1"
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "rag-basics#c1",
+        "doc_id": "rag-basics",
+        "title": "RAG basics",
+        "text": "If retrieval returns the wrong passages, even a strong generator can produce a fluent but unsupported answer.",
+        "score": 0.446
+      },
+      {
+        "chunk_id": "rag-basics#c0",
+        "doc_id": "rag-basics",
+        "title": "RAG basics",
+        "text": "Retrieval-augmented generation first retrieves relevant passages from a knowledge source, then asks a generator to answer using that evidence. The retrieval step grounds the answer and makes citations possible.",
+        "score": 0.2334
+      },
+      {
+        "chunk_id": "rag-evaluation#c1",
+        "doc_id": "rag-evaluation",
+        "title": "Evaluating RAG",
+        "text": "Then check whether the final answer is supported by the cited evidence and whether weak-evidence questions are refused.",
+        "score": 0.2178
+      }
+    ],
+    "top_score": 0.446,
+    "term_coverage": 0.5
+  },
+  {
+    "question": "What is the capital of France?",
+    "answer": "I do not have enough evidence in the knowledge base to answer that. Try asking about the ML interview topics covered in the corpus.",
+    "refused": true,
+    "citations": [],
+    "retrieved": [
+      {
+        "chunk_id": "bias-variance#c0",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "Bias is error from overly simple assumptions, so a high-bias model underfits both training and unseen data. Variance is error from sensitivity to the particular training sample, so a high-variance model can memorise noise and generalise poorly.",
+        "score": 0
+      },
+      {
+        "chunk_id": "bias-variance#c1",
+        "doc_id": "bias-variance",
+        "title": "Bias and variance",
+        "text": "In an interview, connect the diagnosis to evidence: similar train and validation error suggests bias, while a large gap suggests variance.",
+        "score": 0
+      },
+      {
+        "chunk_id": "calibration#c0",
+        "doc_id": "calibration",
+        "title": "Probability calibration",
+        "text": "A calibrated model that predicts 0.8 should be correct about eighty percent of the time among similar cases. Ranking metrics such as AUC do not guarantee calibration. Check reliability plots or calibration error on held-out data before using scores as probabilities for business decisions.",
+        "score": 0
+      }
+    ],
+    "top_score": 0.0,
+    "term_coverage": 0.0
+  }
+]
