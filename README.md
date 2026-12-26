@@ -5,9 +5,8 @@ in a single repository by Nitin Sethi / Unwrapping AI. The purpose is
 learning: each project is small enough to read end to end, uses original
 code, and is measured before the next architecture is added.
 
-No paid APIs or API keys are required for Projects 1–7; the whole series
-is Python end to end. Later projects will state their requirements
-explicitly before anything is added.
+No paid APIs or API keys are required for Projects 1–8; the whole series
+is Python end to end, standard library only.
 
 ## Roadmap
 
@@ -20,7 +19,7 @@ explicitly before anything is added.
 | 5 | [Corrective RAG](project-05-corrective-rag/) | Retrieval evaluator (Correct/Ambiguous/Incorrect), knowledge refinement, local fallback corpus | Built |
 | 6 | [GraphRAG](project-06-graphrag/) | Entity/relationship graph, label-propagation communities, local vs global search | Built |
 | 7 | [Agentic RAG](project-07-agentic-rag/) | Rule-based planner simulation: decomposition, tool routing, observation grading, re-planning, step budget | Built |
-| 8 | Multi-Hop RAG | Chaining evidence across documents for multi-step questions | Planned |
+| 8 | [Multi-Hop RAG](project-08-multi-hop-rag/) | Fixed retrieve → bridge → retrieve chain, coverage-based stopping, cited evidence per hop | Built |
 
 See [ROADMAP.md](ROADMAP.md) for the comparison rules that keep the series
 honest.
@@ -151,6 +150,46 @@ and multi-step success 1.0000 (best earlier system 0.8583 / 0.4000) at
 unsupported sentences 0.0000. The planner is a deterministic rule-based
 simulation, not an LLM agent, and GraphRAG alone still beats it on the
 combined set (recall 1.0000 vs 0.9821).
+
+## Run Project 8
+
+```bash
+cd project-08-multi-hop-rag
+python3 code/multi_hop_rag.py
+python3 -m unittest discover -s code -v
+```
+
+Project 8 adds a documented bridge-question set and measures all
+eight systems on the combined, reflection, fallback, relationship,
+agentic, multi-hop and grand-total sets (72 in-scope + 20
+out-of-scope). The fixed chain extracts bridge entities from hop 1
+evidence and retrieves again from the bridge plus the original goal,
+stopping on coverage, weak evidence, no new bridge or 3 hops. On the
+multi-hop set it reaches chain success 0.7000 (ties GraphRAG, beats
+single-retrieval systems at 0.2000–0.4000) at 1.1667 average hops,
+while fallback recall stays 0.0000 by design: chaining buys bridge
+success, not coverage. No planner and no prebuilt graph — that is
+what separates it from Projects 7 and 6.
+
+## Final series comparison — all 8 architectures
+
+| Architecture | Best at | Weakness | Cost | When to use |
+|---|---|---|---|---|
+| 1 Naive RAG | Simple direct questions; the baseline | Paraphrases; answers from irrelevant chunks | 1 retrieval | Start here; small clean corpus, exact wording |
+| 2 Multi-Query RAG | Lay paraphrases (recall 0.9375 → 0.9688) | Expansion noise; answers lure questions | 3 retrievals + fusion | Users phrase questions differently from documents |
+| 3 Hybrid Search RAG | Exact terms, codes, acronyms | Both retrievers lexical; paraphrase answered rate unchanged | 2 retrievers + fusion | IDs, codes, names, exact phrases matter |
+| 4 Self-RAG | Answer discipline (unsupported 0.0000, partial + gap) | No recall gain; thresholds hand-written here | Grading + ≤1 revision | Fluent-but-wrong answers are the main risk |
+| 5 Corrective RAG | Coverage (fallback recall 0.0000 → 1.0000) | Primary recall unchanged; needs a trusted fallback | Evaluator + fallback on 0.5536 of questions | Knowledge base has gaps; second source exists |
+| 6 GraphRAG | Relationship/global questions (success 0.5000) | No coverage gain; graph must be maintained | Offline extraction + communities | Questions connect entities across documents |
+| 7 Agentic RAG | Compound multi-step questions (success 1.0000 on its set) | Most moving parts; planner can route wrongly | Avg 2.0000 tool calls, budget 6 | Sub-goals need different tools |
+| 8 Multi-Hop RAG | Bridge questions (chain success 0.7000, ties GraphRAG) | Chain breaks on wrong bridge; no coverage gain | ≤3 sequential retrievals, avg 1.2391 hops | Answer requires following facts across documents |
+
+Series verdict: there is no best architecture, only a best match to
+a failure mode. Each project fixed one measured failure and left the
+others visible. In production these compose — hybrid retrieval
+inside a corrective, self-checking, multi-hop agent over a graph —
+and the engineering work is measuring which failure your users
+actually hit before paying for the machinery that fixes it.
 
 ## Rules for this series
 
